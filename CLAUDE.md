@@ -28,7 +28,7 @@ Arduino-lyskryss bygget av Leander (vg1 elektro). Svar på norsk bokmål, direkt
 
 | # | Fra | Bevegelse |
 | --- | --- | --- |
-| 1 | Nord | Rett fram + høyre mot vest (ikke bekreftet) |
+| 1 | Nord | Rett fram |
 | 2 | Nord | Venstre mot øst |
 | 3 | Sør | Høyre mot øst |
 | 4 | Sør | Rett fram |

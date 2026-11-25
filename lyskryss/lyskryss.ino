@@ -7,7 +7,7 @@ const byte KLYNGER = 8;
 const byte SENSOR[KLYNGER] = {2, 3, 4, 5, 6, 7, A0, A1};
 
 // ===== KLYNGER (Fjøsangerveien × Lungegårdskaien) =====
-//  1: nord, rett fram + høyre mot vest   5: øst, høyre mot nord
+//  1: nord, rett fram                    5: øst, høyre mot nord
 //  2: nord, venstre mot øst               6: øst, venstre mot sør
 //  3: sør, høyre mot øst                  7: vest, høyre mot sør
 //  4: sør, rett fram                      8: vest, rett fram + venstre mot nord
