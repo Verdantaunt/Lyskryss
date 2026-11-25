@@ -22,4 +22,19 @@ Arduino-lyskryss bygget av Leander (vg1 elektro). Svar på norsk bokmål, direkt
 - Tinkercad støtter ikke egne biblioteker: alt må ligge i én `.ino`.
 - Arduino lager automatiske funksjonsprototyper før egne `struct`-typer: ikke la funksjoner ta en `struct` som parameter.
 - Klynger i samme fase skal aldri kunne krysse hverandre. Endringer i `FASER` skal sjekkes mot konfliktmatrisen.
-- Åpent: hvilke 8 klynger det er og konfliktmatrisen er ikke bestemt ennå.
+- Velg neste fase: klyngen som har ventet lengst bestemmer, blant fasene den er med i velges den som gir grønt til flest ventende.
+
+## Klynger og konflikter
+
+| # | Fra | Bevegelse |
+| --- | --- | --- |
+| 1 | Nord | Rett fram + høyre mot vest (ikke bekreftet) |
+| 2 | Nord | Venstre mot øst |
+| 3 | Sør | Høyre mot øst |
+| 4 | Sør | Rett fram |
+| 5 | Øst | Høyre mot nord |
+| 6 | Øst | Venstre mot sør |
+| 7 | Vest | Høyre mot sør |
+| 8 | Vest | Rett fram + venstre mot nord |
+
+Konfliktpar (14): 1-6 1-7 1-8 2-3 2-4 2-6 2-8 3-8 4-5 4-6 4-8 5-8 6-7 6-8. Fotgjengere er ikke med ennå (trenger en fjerde 595).

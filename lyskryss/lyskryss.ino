@@ -6,14 +6,25 @@ const byte DATA = 8, KLOKKE = 9, LATCH = 10;
 const byte KLYNGER = 8;
 const byte SENSOR[KLYNGER] = {2, 3, 4, 5, 6, 7, A0, A1};
 
+// ===== KLYNGER (Fjøsangerveien × Lungegårdskaien) =====
+//  1: nord, rett fram + høyre mot vest   5: øst, høyre mot nord
+//  2: nord, venstre mot øst               6: øst, venstre mot sør
+//  3: sør, høyre mot øst                  7: vest, høyre mot sør
+//  4: sør, rett fram                      8: vest, rett fram + venstre mot nord
+//
+// Konflikter (14 par): 1-6 1-7 1-8 2-3 2-4 2-6 2-8 3-8 4-5 4-6 4-8 5-8 6-7 6-8
+
 // ===== FASER: hvilke klynger som kan ha grønt SAMTIDIG =====
-// bit 0 = klynge 1, bit 7 = klynge 8. FYLL INN DINE EGNE!
+// bit 0 = klynge 1, bit 7 = klynge 8.
 // Klynger i samme fase skal ALDRI kunne krysse hverandre.
+// Hver klynge MÅ være med i minst én fase, ellers får den aldri grønt.
 const byte FASER[] = {
-  0b00000011,  // fase 0: klynge 1 + 2
-  0b00001100,  // fase 1: klynge 3 + 4
-  0b00110000,  // fase 2: klynge 5 + 6
-  0b11000000,  // fase 3: klynge 7 + 8
+  0b00001101,  // fase 0: 1+3+4  nord/sør rett fram, sør høyre
+  0b00010011,  // fase 1: 1+2+5  alt fra nord, øst høyre
+  0b00110100,  // fase 2: 3+5+6  alt fra øst, sør høyre
+  0b11000000,  // fase 3: 7+8    alt fra vest
+  0b01001100,  // fase 4: 3+4+7  alt fra sør, vest høyre
+  0b01010010,  // fase 5: 2+5+7  nord venstre, øst og vest høyre
 };
 const byte ANTALL_FASER = sizeof(FASER);
 
@@ -87,17 +98,27 @@ bool bilIAktivFase() {
   return false;
 }
 
-// Fasen med klyngen som har ventet lengst, eller -1 hvis ingen venter
+// Velger neste fase, eller -1 hvis ingen venter:
+// 1) finn klyngen som har ventet lengst
+// 2) blant fasene den er med i, ta den som gir grønt til flest ventende
 int velgNeste() {
+  int eldst = -1;
+  unsigned long lengst = 0;
+  for (byte k = 0; k < KLYNGER; k++) {
+    if (!venter[k]) continue;
+    unsigned long w = millis() - ventetFra[k];
+    if (eldst < 0 || w > lengst) { lengst = w; eldst = k; }
+  }
+  if (eldst < 0) return -1;
+
   int best = -1;
-  unsigned long eldst = 0;
+  byte flest = 0;
   for (byte f = 0; f < ANTALL_FASER; f++) {
-    if (f == aktiv) continue;
-    for (byte k = 0; k < KLYNGER; k++) {
-      if (!iFase(f, k) || !venter[k]) continue;
-      unsigned long w = millis() - ventetFra[k];
-      if (best < 0 || w > eldst) { eldst = w; best = f; }
-    }
+    if (f == aktiv || !iFase(f, eldst)) continue;
+    byte antall = 0;
+    for (byte k = 0; k < KLYNGER; k++)
+      if (iFase(f, k) && venter[k]) antall++;
+    if (best < 0 || antall > flest) { flest = antall; best = f; }
   }
   return best;
 }
