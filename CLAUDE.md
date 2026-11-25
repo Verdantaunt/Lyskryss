@@ -37,4 +37,4 @@ Arduino-lyskryss bygget av Leander (vg1 elektro). Svar på norsk bokmål, direkt
 | 7 | Vest | Høyre mot sør |
 | 8 | Vest | Rett fram + venstre mot nord |
 
-Konfliktpar (14): 1-6 1-7 1-8 2-3 2-4 2-6 2-8 3-8 4-5 4-6 4-8 5-8 6-7 6-8. Fotgjengere er ikke med ennå (trenger en fjerde 595).
+Konfliktpar (14): 1-6 1-7 1-8 2-3 2-4 2-6 2-8 3-8 4-5 4-6 4-8 5-8 6-7 6-8. Fotgjengere er ikke med ennå (trenger en fjerde 595). Ingen bevegelse går mot vest: bussen som svinger dit er bevisst utelatt.
