@@ -6,6 +6,14 @@ const byte DATA = 8, KLOKKE = 9, LATCH = 10;
 const byte KLYNGER = 8;
 const byte SENSOR[KLYNGER] = {2, 3, 4, 5, 6, 7, A0, A1};
 
+// ===== UTRYKNINGSSIGNAL (helt uavhengig av krysset) =====
+// Knapp = utrykningskjøretøy kjører ut. Rødt lys blinker en stund, så slukker det.
+const byte UTRYKNING_KNAPP = A2;   // knapp til jord, INPUT_PULLUP
+const byte UTRYKNING_LYS = 12;     // rød LED via 220 Ω (eller transistor)
+const unsigned long UTRYKNING_TID = 60000, BLINK_TID = 500;
+bool utrykning = false;
+unsigned long utrykningStart = 0;
+
 // ===== KLYNGER (Fjøsangerveien × Lungegårdskaien) =====
 //  1: nord, rett fram                    5: øst, høyre mot nord
 //  2: nord, venstre mot øst               6: øst, venstre mot sør
@@ -123,16 +131,30 @@ int velgNeste() {
   return best;
 }
 
+// Trykk (eller hold) starter/forlenger blinkingen. Bryr seg ikke om resten av krysset.
+void oppdaterUtrykning() {
+  if (digitalRead(UTRYKNING_KNAPP) == LOW) {
+    utrykning = true;
+    utrykningStart = millis();
+  }
+  if (utrykning && millis() - utrykningStart >= UTRYKNING_TID) utrykning = false;
+  bool pa = utrykning && (millis() / BLINK_TID) % 2 == 0;
+  digitalWrite(UTRYKNING_LYS, pa);
+}
+
 void setup() {
   pinMode(DATA, OUTPUT);
   pinMode(KLOKKE, OUTPUT);
   pinMode(LATCH, OUTPUT);
   for (byte k = 0; k < KLYNGER; k++) pinMode(SENSOR[k], INPUT_PULLUP);
+  pinMode(UTRYKNING_KNAPP, INPUT_PULLUP);
+  pinMode(UTRYKNING_LYS, OUTPUT);
   Serial.begin(9600);
   bytt(ALTROD);
 }
 
 void loop() {
+  oppdaterUtrykning();
   lesSensorer();
   unsigned long dt = millis() - tStart;
 

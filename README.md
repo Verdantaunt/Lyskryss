@@ -29,7 +29,9 @@ Tinkercad har ingen filimport: lim inn innholdet i `.ino`-fila i kodevinduet.
 | D9 | Klokke → pinne 11 på alle tre |
 | D10 | Latch → pinne 12 på alle tre |
 | D2–D7, A0, A1 | Sensor klynge 1–8 (knapp til jord, `INPUT_PULLUP`) |
-| D11–D13, A2–A5 | Ledig (fotgjengere, lese feilsignal fra konfliktvakta) |
+| D12 | Utrykningssignal, rød LED (blinker 60 s) |
+| A2 | Utrykningsknapp (knapp til jord, `INPUT_PULLUP`) |
+| D11, D13, A3–A5 | Ledig (fotgjengere, lese feilsignal fra konfliktvakta) |
 
 ## 74HC595-kobling
 

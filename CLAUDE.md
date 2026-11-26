@@ -8,6 +8,7 @@ Arduino-lyskryss bygget av Leander (vg1 elektro). Svar på norsk bokmål, direkt
 - Plattform: Arduino Uno, testes i Tinkercad Circuits først. Ikke bytt plattform (ESP32 o.l.) med mindre han ber om det.
 - Lys: 24 utganger via tre lenkede 74HC595 (DATA D8, KLOKKE D9, LATCH D10). Klynge k: rød bit 3k, gul 3k+1, grønn 3k+2. Hver utgang driver en NPN-transistor.
 - Sensorer: D2–D7, A0, A1, `INPUT_PULLUP`, LOW = bil.
+- Utrykningssignal: knapp A2, rød LED D12. Blinker 60 s etter trykk, helt uavhengig av krysset (samhandler bevisst ikke med de andre lysene).
 - Konfliktvakt: egen hardware-logikk (AND/OR-porter, RC-filter, selvholdende relé, 555 gult blink). Arduinoen skal aldri styre den.
 
 ## Kode
