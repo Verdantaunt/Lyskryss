@@ -54,6 +54,7 @@ Start med `test_skiftregister/test_skiftregister.ino` for å sjekke at alle 24 l
 | [`docs/koblingsguide.md`](docs/koblingsguide.md) | Hver ledning, i rekkefølgen du bør koble dem |
 | [`docs/konfliktvakt.md`](docs/konfliktvakt.md) | Sikkerhetskretsen: porter, filter, releer og 555 |
 | [`docs/koblingsnett.html`](docs/koblingsnett.html) | Fullt koblingsnett (last ned og åpne i nettleseren) |
+| [`modell/trafikklys_V02.f3d`](modell/trafikklys_V02.f3d) | 3D-modellen min (Fusion 360) |
 | [`BOM.csv`](BOM.csv) | Deleliste |
 | [`verktoy/sjekk_faser.py`](verktoy/sjekk_faser.py) | Sjekker at ingen fase lar to konflikterende klynger ha grønt |
 
