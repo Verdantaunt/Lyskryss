@@ -1,23 +1,80 @@
-# Lyskryss
+# 🚦 Lyskryss
 
-Behovsstyrt lyskryss med Arduino Uno: 8 klynger (signalgrupper), 24 lys via tre 74HC595-skiftregistre, én sensor per klynge, og en uavhengig konfliktvakt i hardware. Klyngen som har ventet lengst får grønt neste. Bygges og testes først i Tinkercad.
+[![Sjekk](https://github.com/Verdantaunt/lyskryss/actions/workflows/sjekk.yml/badge.svg)](https://github.com/Verdantaunt/lyskryss/actions/workflows/sjekk.yml)
+
+Behovsstyrt lyskryss med Arduino Uno. Modell av **Fjøsangerveien × Lungegårdskaien / Agnes Mowinckels gate** i Bergen, laget som fordypningsprosjekt på vg1 elektro.
+
+8 klynger (signalgrupper), 24 lys via tre 74HC595-skiftregistre, én sensor per klynge, og en konfliktvakt i hardware som Arduinoen ikke har noe den skulle sagt over. Klyngen som har ventet lengst får grønt neste. Bygges og testes først i Tinkercad, så fysisk.
+
+![Krysset sett ovenfra med lys, sensorer og kabelføring](docs/bilder/plata.png)
+
+## Kort fortalt
+
+| | |
+| --- | --- |
+| Kryss | Fjøsangerveien × Lungegårdskaien / Agnes Mowinckels gate, Bergen |
+| Plattform | Arduino Uno, testes i Tinkercad Circuits |
+| Lys | 24 (8 klynger × rød, gul, grønn) via tre 74HC595 |
+| Sensorer | 8 trykknapper i Tinkercad (D2–D7, A0, A1) |
+| Faser | 6, sjekket mot 14 konfliktpar |
+| Sikkerhet | Konfliktvakt i hardware: gult blink og låst ved to konflikterende grønne |
+| Ekstra | Utrykningssignal som blinker 60 s (D12 / A2) |
+
+## Slik henger det sammen
+
+```mermaid
+flowchart LR
+    S["8 sensorer"] -->|"D2–D7, A0, A1"| A["Arduino Uno"]
+    A -->|"D8 data, D9 klokke, D10 latch"| R["3× 74HC595"]
+    R -->|"24 utganger"| T["24 transistorer"] --> L["24 lamper"]
+    R -->|"8 grønne"| V["Konfliktvakt"]
+    V -->|"feil: kutt rødt/grønt"| T
+    V -->|"feil: gult blink"| T
+```
+
+## Kjør det i Tinkercad
+
+1. Lag en ny krets i [Tinkercad Circuits](https://www.tinkercad.com/circuits) med en Arduino Uno og tre 74HC595 (se [koblingsguiden](docs/koblingsguide.md)).
+2. Åpne **Kode → Tekst**, slett det som står der, og lim inn hele `lyskryss/lyskryss.ino`. Tinkercad har ingen filimport og tar ikke egne biblioteker, derfor ligger alt i én fil.
+3. Start simuleringen og trykk på sensorknappene. Serial Monitor sier hvilken fase som får grønt.
+
+Start med `test_skiftregister/test_skiftregister.ino` for å sjekke at alle 24 lampene sitter riktig før du kjører hele krysset.
 
 ## Filer
 
-| Mappe | Innhold |
+| Hvor | Hva |
 | --- | --- |
-| `lyskryss/` | Hele krysset |
-| `test_skiftregister/` | Testkode som tenner én og én av de 24 lampene |
+| [`lyskryss/lyskryss.ino`](lyskryss/lyskryss.ino) | Hele krysset |
+| [`test_skiftregister/`](test_skiftregister/test_skiftregister.ino) | Tenner én og én av de 24 lampene |
+| [`docs/klynger-og-faser.md`](docs/klynger-og-faser.md) | Klyngene, konfliktmatrisen, fasene og hvordan neste fase velges |
+| [`docs/koblingsguide.md`](docs/koblingsguide.md) | Hver ledning, i rekkefølgen du bør koble dem |
+| [`docs/konfliktvakt.md`](docs/konfliktvakt.md) | Sikkerhetskretsen: porter, filter, releer og 555 |
+| [`docs/innkjopsliste.md`](docs/innkjopsliste.md) | Alle deler, med reserver |
+| [`docs/koblingsnett.html`](docs/koblingsnett.html) | Fullt koblingsnett (last ned og åpne i nettleseren) |
+| [`verktoy/sjekk_faser.py`](verktoy/sjekk_faser.py) | Sjekker at ingen fase lar to konflikterende klynger ha grønt |
+| [`verktoy/lag_koblingsnett.py`](verktoy/lag_koblingsnett.py) | Lager `koblingsnett.html` på nytt |
+| [`kart/krysset.osm`](kart/krysset.osm) | Kartdata for krysset fra OpenStreetMap |
 
-Tinkercad har ingen filimport: lim inn innholdet i `.ino`-fila i kodevinduet.
+## Klynger og faser
+
+| # | Fra | Bevegelse |
+| --- | --- | --- |
+| 1 | Nord | Rett fram |
+| 2 | Nord | Venstre mot øst |
+| 3 | Sør | Høyre mot øst |
+| 4 | Sør | Rett fram |
+| 5 | Øst | Høyre mot nord |
+| 6 | Øst | Venstre mot sør |
+| 7 | Vest | Høyre mot sør |
+| 8 | Vest | Rett fram + venstre mot nord |
+
+Fasene: **0:** 1+3+4 · **1:** 1+2+5 · **2:** 3+5+6 · **3:** 7+8 · **4:** 3+4+7 · **5:** 2+5+7. Konfliktmatrisen og resten står i [klynger-og-faser.md](docs/klynger-og-faser.md).
 
 ## Slik tenker krysset
 
-- **Klynge:** lamper som alltid viser det samme (koblet i parallell på samme transistor).
-- **Fase:** klynger som kan ha grønt samtidig uten å krysse hverandre. Defineres i `FASER` i `lyskryss.ino`.
 - **Lysrekke (norsk):** rødt → rød+gul (1,5 s) → grønt → gult (3 s) → alt rødt (2 s).
 - **Minimum / maks grønn:** 6 s / 20 s. Står det bil hos den som har grønt, holdes grønt til maks.
-- **Lengst ventet:** sensor setter et venteflagg og starter en klokke. Fasen med den eldste ventende klyngen vinner.
+- **Lengst ventet:** sensor setter et venteflagg og starter en klokke. Klyngen som har ventet lengst bestemmer, og blant fasene den er med i velges den som gir grønt til flest ventende.
 - **Ingen venter:** grønt blir stående.
 - Ingen `delay()` i krysset, alt går på `millis()`.
 
@@ -32,39 +89,40 @@ Tinkercad har ingen filimport: lim inn innholdet i `.ino`-fila i kodevinduet.
 | D12 | Utrykningssignal, rød LED (blinker 60 s) |
 | A2 | Utrykningsknapp (knapp til jord, `INPUT_PULLUP`) |
 | D11, D13, A3–A5 | Ledig (fotgjengere, lese feilsignal fra konfliktvakta) |
+| D0, D1 | Ikke bruk (Serial Monitor) |
 
-## 74HC595-kobling
+Klynge k (fra 0): rød = bit 3k, gul = 3k+1, grønn = 3k+2. Hele tabellen over alle 24 utganger står i [koblingsguiden](docs/koblingsguide.md#alle-24-utgangene).
 
-| Pinne | Til |
-| --- | --- |
-| 16 VCC, 10 MR | 5 V |
-| 8 GND, 13 OE | Jord |
-| 14 data | #1: Arduino D8. #2/#3: pinne 9 (Q7') på forrige brikke |
-| 15, 1–7 (Q0–Q7) | Basemotstand 1 kΩ → NPN-transistor → lampe |
+## Automatiske sjekker
 
-Rekkefølge: klynge 1 rød/gul/grønn på #1 Q0–Q2, klynge 2 på Q3–Q5 osv. I koden: rød = bit 3k, gul = 3k+1, grønn = 3k+2. Første byte som sendes havner i brikke #3.
+Ved hver push kjører GitHub to ting (fanen **Actions**):
 
-## Konfliktvakt (hardware, ikke Arduino)
+- **FASER mot konfliktlista:** `verktoy/sjekk_faser.py` leser `FASER` og konfliktlista rett fra `lyskryss.ino` og feiler hvis to klynger som krasjer havner i samme fase.
+- **Kompiler for Arduino Uno:** sjekker at begge sketchene faktisk kompilerer.
 
-Oppdager to konflikterende grønne og låser krysset i gult blink til reset.
+Grønt merke øverst = alt OK. Rødt = noe er fucka, klikk på det for å se hva.
 
-1. Les de 8 grønne signalene (enklest fra 595-utgangene, mer ekte fra transistorkollektorene via 74HC14).
-2. Én AND-port (74HC08) per konfliktpar.
-3. OR-porter (74HC32) samler alle AND-utgangene.
-4. RC-filter (100 kΩ + 2,2 µF, ca. 0,2 s) + 74HC14 Schmitt: ignorerer støypip.
-5. Driver en 2N2222 som trekker to 5 V-releer. NO-kontakt på rele 1 i serie med reset-knapp (NC) i parallell med transistoren = selvhold. Frihjulsdiode 1N4007 over hver spole.
-6. Emitterne på alle røde og grønne transistorer går til jord via NC-kontakten på rele 2: feil = rødt og grønt av.
-7. NE555 (10 kΩ, 68 kΩ, 10 µF, ca. 1 Hz) får strøm via NO-kontakten på rele 2 og blinker alle gule via diode-OR (1N4148) på basene til de gule transistorene.
-
-Arduinoen kan lese feilsignalet, men skal aldri styre vakta. Med 8 klynger blir det mange konfliktpar: start med ett par og utvid.
+Vil du sjekke fasene lokalt: `python3 verktoy/sjekk_faser.py`
 
 ## Status
 
-- [x] Ett lys med transistorer
-- [ ] Bestemme de 8 klyngene og konfliktmatrisen
-- [ ] Fylle inn `FASER`
+- [x] Ett lys med transistorer og fast lysrekke
+- [x] Kode for hele krysset skrevet
+- [x] Klynger, konfliktmatrise og faser bestemt
+- [x] Koblingsnett og koblingsguide
 - [ ] Skiftregistre + 24 lys i Tinkercad
 - [ ] 8 sensorer
 - [ ] Hele krysset testet
 - [ ] Konfliktvakt, ett par → alle par
 - [ ] Fysisk bygg
+
+## Åpne spørsmål
+
+- Lampene: felles anode (som nå) eller felles katode?
+- Utrykningssignal: én lampe, eller to som blinker annenhver gang?
+- Sensor fysisk: Hall-sensor (A3144 + magnet under bilene) eller knapp?
+- Ekte tider for gul, alt rødt og rød+gul kan måles på krysset fra Bybanen.
+
+---
+
+Kartdata © [OpenStreetMap](https://www.openstreetmap.org/copyright)-bidragsytere (ODbL).
