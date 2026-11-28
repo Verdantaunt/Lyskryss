@@ -38,39 +38,42 @@ Full diagram: `docs/koblingsnett.html`. Wiring guide, phases and conflict monito
 
 ## BOM
 
-| Part | Qty | Used for | Link |
-| --- | --- | --- | --- |
-| Arduino Uno | 1 | Main controller | TODO |
-| 74HC595 shift register (DIP-16) | 3 | 24 light outputs | TODO |
-| DIP-16 IC socket | 3 | Sockets for the 74HC595s | TODO |
-| NPN transistor 2N2222 or BC547 | 24 | One driver per light output | TODO |
-| Resistor 1 kΩ | 24 | Base resistor per transistor | TODO |
-| Resistor 220–330 Ω | 24 | Current limit per LED | TODO |
-| LED red 5 mm | 8 | One per signal group | TODO |
-| LED yellow 5 mm | 8 | One per signal group | TODO |
-| LED green 5 mm | 8 | One per signal group | TODO |
-| Push button | 8 | Car sensor per signal group | TODO |
-| Rainbow ribbon cable 26–28 AWG (3–5 m) | 1 | Board to signal heads (4 wires per head) | TODO |
-| 74HC32 quad OR (DIP-14) | 3 | OR trees and alarm collection | TODO |
-| 74HC08 quad AND (DIP-14) | 2 | Alarms K1–K6 | TODO |
-| 74HC14 hex Schmitt inverter (DIP-14) | 1 | Clean signal after RC filter; 555 reset | TODO |
-| NE555 timer (DIP-8) | 1 | Flashing yellow (~1 Hz) | TODO |
-| DIP-14 IC socket | 6 | Sockets for logic ICs | TODO |
-| DIP-8 IC socket | 1 | Socket for NE555 | TODO |
-| Relay 5 V SPDT | 2 | Relay 1 latch; relay 2 cuts emitter bus | TODO |
-| NPN transistor 2N2222 | 1 | Relay driver | TODO |
-| Diode 1N4007 | 2 | Flyback diode per relay coil | TODO |
-| Diode 1N4148 | 16 | Diode-OR on yellow transistor bases | TODO |
-| Push button NC (normally closed) | 1 | Reset | TODO |
-| Resistor 100 kΩ | 1 | RC filter (~0.2 s) | TODO |
-| Capacitor 2.2 µF ceramic | 1 | RC filter | TODO |
-| Resistor 10 kΩ | 1 | 555 timing | TODO |
-| Resistor 68 kΩ | 1 | 555 timing | TODO |
-| Capacitor 10 µF electrolytic | 1 | 555 timing | TODO |
-| Capacitor 10 nF ceramic | 1 | 555 control pin | TODO |
-| Capacitor 100 nF ceramic | 6 | Decoupling at each IC | TODO |
-| Capacitor 470 µF electrolytic 16 V | 1 | Bulk capacitor on 5 V rail | TODO |
-| Power supply 5 V 2 A | 1 | Lights and relays | TODO |
-| Breadboard / stripboard + jumper wires | 1 | Prototyping | TODO |
+Prices are AliExpress prices in NOK, before shipping. Kit prices are for the whole kit. **MISSING** = not ordered yet.
+
+| Part | Qty | Used for | Link | Price (NOK) |
+| --- | --- | --- | --- | --- |
+| Arduino Uno | 1 | Main controller | Not in cart (may already have) |  |
+| 74HC595 shift register (DIP-16) | 3 | 24 light outputs | [AliExpress](https://www.aliexpress.com/item/1005007227446173.html) | 31.74 (kit) |
+| DIP-16 IC socket | 3 | Sockets for the 74HC595s | [AliExpress](https://www.aliexpress.com/item/1005012261830023.html) | 174.26 (kit) |
+| NPN transistor 2N2222 or BC547 | 24 | One driver per light output | **MISSING** |  |
+| Resistor 1 kΩ | 24 | Base resistor per transistor | [AliExpress](https://www.aliexpress.com/item/32636020144.html) | 46.52 (kit) |
+| Resistor 220–330 Ω | 24 | Current limit per LED | [AliExpress](https://www.aliexpress.com/item/32636020144.html) | 46.52 (same kit) |
+| LED red 5 mm | 8 | One per signal group | [AliExpress](https://www.aliexpress.com/item/1005006015810729.html) | 49.34 (kit) |
+| LED yellow 5 mm | 8 | One per signal group | [AliExpress](https://www.aliexpress.com/item/1005006015810729.html) | 49.34 (same kit) |
+| LED green 5 mm | 8 | One per signal group | [AliExpress](https://www.aliexpress.com/item/1005006015810729.html) | 49.34 (same kit) |
+| Push button | 8 | Car sensor per signal group | [AliExpress](https://www.aliexpress.com/item/1005003727070886.html) | 5.52 (kit) |
+| 28 AWG multi-core cable (5 m) | 1 | Board to signal heads (4 wires per head) | [AliExpress](https://www.aliexpress.com/item/1005003060792975.html) | 35.33 |
+| 74HC32 quad OR (DIP-14) | 3 | OR trees and alarm collection | [AliExpress](https://www.aliexpress.com/item/1005007227446173.html) | 31.74 (same kit) |
+| 74HC08 quad AND (DIP-14) | 2 | Alarms K1–K6 | **MISSING** |  |
+| 74HC14 hex Schmitt inverter (DIP-14) | 1 | Clean signal after RC filter; 555 reset | **MISSING** |  |
+| NE555 timer (DIP-8) | 1 | Flashing yellow (~1 Hz) | **MISSING** |  |
+| DIP-14 IC socket | 6 | Sockets for logic ICs | [AliExpress](https://www.aliexpress.com/item/1005012261830023.html) | 174.26 (same kit) |
+| DIP-8 IC socket | 1 | Socket for NE555 | [AliExpress](https://www.aliexpress.com/item/1005012261830023.html) | 174.26 (same kit) |
+| Relay 5 V SPDT | 2 | Relay 1 latch; relay 2 cuts emitter bus | [AliExpress](https://www.aliexpress.com/item/1005011929532418.html) | 31.19 (kit) |
+| NPN transistor 2N2222 | 1 | Relay driver | **MISSING** |  |
+| Diode 1N4007 | 2 | Flyback diode per relay coil | **MISSING** |  |
+| Diode 1N4148 | 16 | Diode-OR on yellow transistor bases | **MISSING** |  |
+| Push button NC (normally closed) | 1 | Reset | [AliExpress](https://www.aliexpress.com/item/1005013105921664.html) | 35.73 (kit) |
+| Resistor 100 kΩ | 1 | RC filter (~0.2 s) | [AliExpress](https://www.aliexpress.com/item/32636020144.html) | 46.52 (same kit) |
+| Capacitor 2.2 µF ceramic | 1 | RC filter | [AliExpress](https://www.aliexpress.com/item/1005012290380278.html) | 87.08 (kit) |
+| Resistor 10 kΩ | 1 | 555 timing | [AliExpress](https://www.aliexpress.com/item/32636020144.html) | 46.52 (same kit) |
+| Resistor 68 kΩ | 1 | 555 timing | [AliExpress](https://www.aliexpress.com/item/32636020144.html) | 46.52 (same kit) |
+| Capacitor 10 µF electrolytic | 1 | 555 timing | [AliExpress](https://www.aliexpress.com/item/1005011558946314.html) | 54.92 (kit) |
+| Capacitor 10 nF ceramic | 1 | 555 control pin | [AliExpress](https://www.aliexpress.com/item/1005012290380278.html) | 87.08 (same kit) |
+| Capacitor 100 nF ceramic | 6 | Decoupling at each IC | [AliExpress](https://www.aliexpress.com/item/1005012290380278.html) | 87.08 (same kit) |
+| Capacitor 470 µF electrolytic 16 V | 1 | Bulk capacitor on 5 V rail | [AliExpress](https://www.aliexpress.com/item/1005011558946314.html) | 54.92 (same kit) |
+| Power supply 5 V 2 A | 1 | Lights and relays | [AliExpress](https://www.aliexpress.com/item/1005003175825212.html) | 8.28 |
+| DC barrel jack 2.1 mm (breadboard) | 1 | 5 V adapter into the breadboard | [AliExpress](https://www.aliexpress.com/item/32818058518.html) | 32.49 |
+| Breadboard / stripboard + jumper wires | 1 | Prototyping | Not in cart (may already have) |  |
 
 Map data © OpenStreetMap contributors (ODbL).
