@@ -1,70 +1,137 @@
-# Lyskryss
+# 🚦 Lyskryss — demand-actuated traffic light model
 
-Behovsstyrt lyskryss med Arduino Uno: 8 klynger (signalgrupper), 24 lys via tre 74HC595-skiftregistre, én sensor per klynge, og en uavhengig konfliktvakt i hardware. Klyngen som har ventet lengst får grønt neste. Bygges og testes først i Tinkercad.
+🇳🇴 [Norsk](README.no.md)
 
-## Filer
+<!-- ✏️ Write the sections marked TODO yourself, in your own words. -->
 
-| Mappe | Innhold |
+## What is it?
+
+> ✏️ **TODO:** 2–3 sentences: what this is (scale model of the junction Fjøsangerveien × Lungegårdskaien / Agnes Mowinckels gate in Bergen, Arduino Uno, sensors, conflict monitor).
+
+## Why I made it
+
+> ✏️ **TODO:** 2–3 sentences: why you built it (school project, why this junction, what you wanted to learn).
+
+## How to use it
+
+> ✏️ **TODO:** 2–3 sentences: press a sensor button, the group gets green; emergency button; what happens on a conflict and how to reset.
+
+![3D model of the base](modell/stl/3d_hele.png)
+
+## Specs
+
+| | |
 | --- | --- |
-| `lyskryss/` | Hele krysset |
-| `test_skiftregister/` | Testkode som tenner én og én av de 24 lampene |
+| Junction | Fjøsangerveien × Lungegårdskaien / Agnes Mowinckels gate, Bergen, Norway |
+| Controller | Arduino Uno |
+| Lights | 24 (8 signal groups × red, yellow, green) via three 74HC595 shift registers |
+| Sensors | 8 push buttons (D2–D7, A0, A1) |
+| Phases | 6, checked against 14 conflicting pairs |
+| Safety | Hardware conflict monitor: two conflicting greens → latched flashing yellow until reset |
+| Extra | Emergency vehicle signal, flashes for 60 s (D12 / A2) |
+| Base | 3D-printed, generated from OpenStreetMap data (4 tiles + 9 legs, or 1:60 in Fusion 360) |
 
-Tinkercad har ingen filimport: lim inn innholdet i `.ino`-fila i kodevinduet.
+## Wiring
 
-## Slik tenker krysset
+Full wiring diagram: [`docs/koblingsnett.html`](docs/koblingsnett.html) (download and open in a browser).
 
-- **Klynge:** lamper som alltid viser det samme (koblet i parallell på samme transistor).
-- **Fase:** klynger som kan ha grønt samtidig uten å krysse hverandre. Defineres i `FASER` i `lyskryss.ino`.
-- **Lysrekke (norsk):** rødt → rød+gul (1,5 s) → grønt → gult (3 s) → alt rødt (2 s).
-- **Minimum / maks grønn:** 6 s / 20 s. Står det bil hos den som har grønt, holdes grønt til maks.
-- **Lengst ventet:** sensor setter et venteflagg og starter en klokke. Fasen med den eldste ventende klyngen vinner.
-- **Ingen venter:** grønt blir stående.
-- Ingen `delay()` i krysset, alt går på `millis()`.
+**Layout of the junction, signal heads and sensors**
 
-## Pinner (Arduino Uno)
+![Junction layout](docs/bilder/plata.png)
 
-| Pinne | Bruk |
+**Main board: Arduino, shift registers and 24 light channels**
+
+![Main board](docs/bilder/hovedkort.png)
+
+**Conflict monitor board**
+
+![Conflict monitor](docs/bilder/konfliktvakt-kort.png)
+
+## Signal groups and phases
+
+| # | From | Movement |
+| --- | --- | --- |
+| 1 | North | Straight |
+| 2 | North | Left to east |
+| 3 | South | Right to east |
+| 4 | South | Straight |
+| 5 | East | Right to north |
+| 6 | East | Left to south |
+| 7 | West | Right to south |
+| 8 | West | Straight + left to north |
+
+Conflicting pairs (14): `1-6 1-7 1-8 2-3 2-4 2-6 2-8 3-8 4-5 4-6 4-8 5-8 6-7 6-8`
+
+| Phase | Groups |
 | --- | --- |
-| D8 | Data → 74HC595 #1 pinne 14 |
-| D9 | Klokke → pinne 11 på alle tre |
-| D10 | Latch → pinne 12 på alle tre |
-| D2–D7, A0, A1 | Sensor klynge 1–8 (knapp til jord, `INPUT_PULLUP`) |
-| D12 | Utrykningssignal, rød LED (blinker 60 s) |
-| A2 | Utrykningsknapp (knapp til jord, `INPUT_PULLUP`) |
-| D11, D13, A3–A5 | Ledig (fotgjengere, lese feilsignal fra konfliktvakta) |
+| 0 | 1 + 3 + 4 |
+| 1 | 1 + 2 + 5 |
+| 2 | 3 + 5 + 6 |
+| 3 | 7 + 8 |
+| 4 | 3 + 4 + 7 |
+| 5 | 2 + 5 + 7 |
 
-## 74HC595-kobling
+Light sequence (Norwegian): red → red+yellow (1.5 s) → green (6–20 s) → yellow (3 s) → all red (2 s).
 
-| Pinne | Til |
+## Running it in Tinkercad
+
+1. Build the circuit in [Tinkercad Circuits](https://www.tinkercad.com/circuits) (see the wiring diagram).
+2. Paste `test_skiftregister/test_skiftregister.ino` first to check all 24 lights.
+3. Paste `lyskryss/lyskryss.ino` and start the simulation. Press the sensor buttons.
+
+## Repository layout
+
+| Path | Contents |
 | --- | --- |
-| 16 VCC, 10 MR | 5 V |
-| 8 GND, 13 OE | Jord |
-| 14 data | #1: Arduino D8. #2/#3: pinne 9 (Q7') på forrige brikke |
-| 15, 1–7 (Q0–Q7) | Basemotstand 1 kΩ → NPN-transistor → lampe |
+| `lyskryss/` | Firmware for the junction |
+| `test_skiftregister/` | Test sketch, lights one lamp at a time |
+| `modell/` | 3D base: STL for printing, STEP and DXF for Fusion 360, generator script |
+| `docs/` | Wiring guide, conflict monitor, phases, parts list (Norwegian), wiring diagram |
+| `verktoy/` | Phase checker and wiring diagram generator |
+| `kart/` | OpenStreetMap data for the junction |
+| `BOM.csv` | Bill of materials |
 
-Rekkefølge: klynge 1 rød/gul/grønn på #1 Q0–Q2, klynge 2 på Q3–Q5 osv. I koden: rød = bit 3k, gul = 3k+1, grønn = 3k+2. Første byte som sendes havner i brikke #3.
+## Bill of materials
 
-## Konfliktvakt (hardware, ikke Arduino)
+Also in [`BOM.csv`](BOM.csv).
 
-Oppdager to konflikterende grønne og låser krysset i gult blink til reset.
+| Part | Qty | Spares | Category | Used for | Link |
+| --- | --- | --- | --- | --- | --- |
+| Arduino Uno | 1 | 0 | Controller | Main controller | TODO |
+| 74HC595 shift register (DIP-16) | 3 | 1 | Controller | 24 light outputs | TODO |
+| DIP-16 IC socket | 3 | 0 | Controller | Sockets for the 74HC595s | TODO |
+| NPN transistor 2N2222 or BC547 | 24 | 6 | Lights | One driver per light output | TODO |
+| Resistor 1 kΩ | 24 | 6 | Lights | Base resistor per transistor | TODO |
+| Resistor 220–330 Ω | 24 | 6 | Lights | Current limit per LED | TODO |
+| LED red 5 mm | 8 | 4 | Lights | One per signal group | TODO |
+| LED yellow 5 mm | 8 | 4 | Lights | One per signal group | TODO |
+| LED green 5 mm | 8 | 4 | Lights | One per signal group | TODO |
+| Push button | 8 | 2 | Sensors | Car sensor per signal group | TODO |
+| Rainbow ribbon cable 26–28 AWG (3–5 m) | 1 | 0 | Lights | Board to signal heads (4 wires per head) | TODO |
+| 74HC32 quad OR (DIP-14) | 3 | 1 | Conflict monitor | OR trees and alarm collection | TODO |
+| 74HC08 quad AND (DIP-14) | 2 | 1 | Conflict monitor | Alarms K1–K6 | TODO |
+| 74HC14 hex Schmitt inverter (DIP-14) | 1 | 1 | Conflict monitor | Clean signal after RC filter; 555 reset | TODO |
+| NE555 timer (DIP-8) | 1 | 1 | Conflict monitor | Flashing yellow (~1 Hz) | TODO |
+| DIP-14 IC socket | 6 | 1 | Conflict monitor | Sockets for logic ICs | TODO |
+| DIP-8 IC socket | 1 | 1 | Conflict monitor | Socket for NE555 | TODO |
+| Relay 5 V SPDT | 2 | 0 | Conflict monitor | Relay 1 latch; relay 2 cuts emitter bus | TODO |
+| NPN transistor 2N2222 | 1 | 1 | Conflict monitor | Relay driver | TODO |
+| Diode 1N4007 | 2 | 2 | Conflict monitor | Flyback diode per relay coil | TODO |
+| Diode 1N4148 | 16 | 4 | Conflict monitor | Diode-OR on yellow transistor bases | TODO |
+| Push button NC (normally closed) | 1 | 0 | Conflict monitor | Reset | TODO |
+| Resistor 100 kΩ | 1 | 1 | Conflict monitor | RC filter (~0.2 s) | TODO |
+| Capacitor 2.2 µF ceramic | 1 | 1 | Conflict monitor | RC filter | TODO |
+| Resistor 10 kΩ | 1 | 1 | Conflict monitor | 555 timing | TODO |
+| Resistor 68 kΩ | 1 | 1 | Conflict monitor | 555 timing | TODO |
+| Capacitor 10 µF electrolytic | 1 | 1 | Conflict monitor | 555 timing | TODO |
+| Capacitor 10 nF ceramic | 1 | 1 | Conflict monitor | 555 control pin | TODO |
+| Capacitor 100 nF ceramic | 6 | 4 | Shared | Decoupling at each IC | TODO |
+| Capacitor 470 µF electrolytic 16 V | 1 | 1 | Shared | Bulk capacitor on 5 V rail | TODO |
+| Power supply 5 V 2 A | 1 | 0 | Shared | Lights and relays | TODO |
+| Breadboard / stripboard + jumper wires | 1 | 0 | Shared | Prototyping | TODO |
+| M3 x 12 countersunk screw + nut | 16 | 4 | Base | Joins base tiles to legs | TODO |
+| PLA filament | 1 | 0 | Base | 4 base tiles + 9 legs | TODO |
 
-1. Les de 8 grønne signalene (enklest fra 595-utgangene, mer ekte fra transistorkollektorene via 74HC14).
-2. Én AND-port (74HC08) per konfliktpar.
-3. OR-porter (74HC32) samler alle AND-utgangene.
-4. RC-filter (100 kΩ + 2,2 µF, ca. 0,2 s) + 74HC14 Schmitt: ignorerer støypip.
-5. Driver en 2N2222 som trekker to 5 V-releer. NO-kontakt på rele 1 i serie med reset-knapp (NC) i parallell med transistoren = selvhold. Frihjulsdiode 1N4007 over hver spole.
-6. Emitterne på alle røde og grønne transistorer går til jord via NC-kontakten på rele 2: feil = rødt og grønt av.
-7. NE555 (10 kΩ, 68 kΩ, 10 µF, ca. 1 Hz) får strøm via NO-kontakten på rele 2 og blinker alle gule via diode-OR (1N4148) på basene til de gule transistorene.
+---
 
-Arduinoen kan lese feilsignalet, men skal aldri styre vakta. Med 8 klynger blir det mange konfliktpar: start med ett par og utvid.
-
-## Status
-
-- [x] Ett lys med transistorer
-- [ ] Bestemme de 8 klyngene og konfliktmatrisen
-- [ ] Fylle inn `FASER`
-- [ ] Skiftregistre + 24 lys i Tinkercad
-- [ ] 8 sensorer
-- [ ] Hele krysset testet
-- [ ] Konfliktvakt, ett par → alle par
-- [ ] Fysisk bygg
+Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL).

@@ -1,0 +1,25 @@
+name: Sjekk
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  faser:
+    name: FASER mot konfliktlista
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 verktoy/sjekk_faser.py
+
+  kompiler:
+    name: Kompiler for Arduino Uno
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/compile-sketches@v1
+        with:
+          fqbn: arduino:avr:uno
+          sketch-paths: |
+            - lyskryss
+            - test_skiftregister
