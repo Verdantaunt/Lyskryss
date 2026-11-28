@@ -30,7 +30,6 @@ Full diagram: `docs/koblingsnett.html`. Wiring guide, phases and conflict monito
 
 - `lyskryss/lyskryss.ino` – firmware (Arduino Uno)
 - `test_skiftregister/` – test for the 24 lights
-- `modell/bakke.step` – 3D model of the base
 - `verktoy/sjekk_faser.py` – checks that no phase has two conflicting greens
 - `BOM.csv` – parts list
 
@@ -70,7 +69,5 @@ Full diagram: `docs/koblingsnett.html`. Wiring guide, phases and conflict monito
 | Capacitor 470 µF electrolytic 16 V | 1 | Bulk capacitor on 5 V rail | TODO |
 | Power supply 5 V 2 A | 1 | Lights and relays | TODO |
 | Breadboard / stripboard + jumper wires | 1 | Prototyping | TODO |
-| M3 x 12 countersunk screw + nut | 16 | Joins base tiles to legs | TODO |
-| PLA filament | 1 | 4 base tiles + 9 legs | TODO |
 
 Map data © OpenStreetMap contributors (ODbL).
