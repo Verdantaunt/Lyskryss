@@ -1,6 +1,6 @@
 Part,Qty,Spares,Category,Used for,Link,Unit price (NOK)
 Arduino Uno,1,0,Controller,Main controller,Not in cart (may already have),
-74HC595 shift register (DIP-16),3,1,Controller,24 light outputs,https://www.aliexpress.com/item/1005007227446173.html,31.74 (kit)
+74HC595 shift register (DIP-16),3,1,Controller,24 light outputs,https://www.aliexpress.com/item/1005006595599045.html,59.17 (kit)
 DIP-16 IC socket,3,0,Controller,Sockets for the 74HC595s,https://www.aliexpress.com/item/1005012261830023.html,174.26 (kit)
 NPN transistor 2N2222 or BC547,24,6,Lights,One driver per light output,MISSING,
 Resistor 1 kΩ,24,6,Lights,Base resistor per transistor,https://www.aliexpress.com/item/32636020144.html,46.52 (kit)
@@ -10,9 +10,9 @@ LED yellow 5 mm,8,4,Lights,One per signal group,https://www.aliexpress.com/item/
 LED green 5 mm,8,4,Lights,One per signal group,https://www.aliexpress.com/item/1005006015810729.html,49.34 (same kit)
 Push button,8,2,Sensors,Car sensor per signal group,https://www.aliexpress.com/item/1005003727070886.html,5.52 (kit)
 28 AWG multi-core cable (5 m),1,0,Lights,Board to signal heads (4 wires per head),https://www.aliexpress.com/item/1005003060792975.html,35.33
-74HC32 quad OR (DIP-14),3,1,Conflict monitor,OR trees and alarm collection,https://www.aliexpress.com/item/1005007227446173.html,31.74 (same kit)
-74HC08 quad AND (DIP-14),2,1,Conflict monitor,Alarms K1–K6,MISSING,
-74HC14 hex Schmitt inverter (DIP-14),1,1,Conflict monitor,Clean signal after RC filter; 555 reset,MISSING,
+74HC32 quad OR (DIP-14),3,1,Conflict monitor,OR trees and alarm collection,https://www.aliexpress.com/item/1005006595599045.html,59.17 (same kit)
+74HC08 quad AND (DIP-14),2,1,Conflict monitor,Alarms K1–K6,https://www.aliexpress.com/item/1005006595599045.html,59.17 (same kit)
+74HC14 hex Schmitt inverter (DIP-14),1,1,Conflict monitor,Clean signal after RC filter; 555 reset,https://www.aliexpress.com/item/1005006595599045.html,59.17 (same kit)
 NE555 timer (DIP-8),1,1,Conflict monitor,Flashing yellow (~1 Hz),MISSING,
 DIP-14 IC socket,6,1,Conflict monitor,Sockets for logic ICs,https://www.aliexpress.com/item/1005012261830023.html,174.26 (same kit)
 DIP-8 IC socket,1,1,Conflict monitor,Socket for NE555,https://www.aliexpress.com/item/1005012261830023.html,174.26 (same kit)

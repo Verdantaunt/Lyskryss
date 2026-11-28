@@ -43,7 +43,7 @@ Prices are AliExpress prices in NOK, before shipping. Kit prices are for the who
 | Part | Qty | Used for | Link | Price (NOK) |
 | --- | --- | --- | --- | --- |
 | Arduino Uno | 1 | Main controller | Not in cart (may already have) |  |
-| 74HC595 shift register (DIP-16) | 3 | 24 light outputs | [AliExpress](https://www.aliexpress.com/item/1005007227446173.html) | 31.74 (kit) |
+| 74HC595 shift register (DIP-16) | 3 | 24 light outputs | [AliExpress](https://www.aliexpress.com/item/1005006595599045.html) | 59.17 (kit) |
 | DIP-16 IC socket | 3 | Sockets for the 74HC595s | [AliExpress](https://www.aliexpress.com/item/1005012261830023.html) | 174.26 (kit) |
 | NPN transistor 2N2222 or BC547 | 24 | One driver per light output | **MISSING** |  |
 | Resistor 1 kΩ | 24 | Base resistor per transistor | [AliExpress](https://www.aliexpress.com/item/32636020144.html) | 46.52 (kit) |
@@ -53,9 +53,9 @@ Prices are AliExpress prices in NOK, before shipping. Kit prices are for the who
 | LED green 5 mm | 8 | One per signal group | [AliExpress](https://www.aliexpress.com/item/1005006015810729.html) | 49.34 (same kit) |
 | Push button | 8 | Car sensor per signal group | [AliExpress](https://www.aliexpress.com/item/1005003727070886.html) | 5.52 (kit) |
 | 28 AWG multi-core cable (5 m) | 1 | Board to signal heads (4 wires per head) | [AliExpress](https://www.aliexpress.com/item/1005003060792975.html) | 35.33 |
-| 74HC32 quad OR (DIP-14) | 3 | OR trees and alarm collection | [AliExpress](https://www.aliexpress.com/item/1005007227446173.html) | 31.74 (same kit) |
-| 74HC08 quad AND (DIP-14) | 2 | Alarms K1–K6 | **MISSING** |  |
-| 74HC14 hex Schmitt inverter (DIP-14) | 1 | Clean signal after RC filter; 555 reset | **MISSING** |  |
+| 74HC32 quad OR (DIP-14) | 3 | OR trees and alarm collection | [AliExpress](https://www.aliexpress.com/item/1005006595599045.html) | 59.17 (same kit) |
+| 74HC08 quad AND (DIP-14) | 2 | Alarms K1–K6 | [AliExpress](https://www.aliexpress.com/item/1005006595599045.html) | 59.17 (same kit) |
+| 74HC14 hex Schmitt inverter (DIP-14) | 1 | Clean signal after RC filter; 555 reset | [AliExpress](https://www.aliexpress.com/item/1005006595599045.html) | 59.17 (same kit) |
 | NE555 timer (DIP-8) | 1 | Flashing yellow (~1 Hz) | **MISSING** |  |
 | DIP-14 IC socket | 6 | Sockets for logic ICs | [AliExpress](https://www.aliexpress.com/item/1005012261830023.html) | 174.26 (same kit) |
 | DIP-8 IC socket | 1 | Socket for NE555 | [AliExpress](https://www.aliexpress.com/item/1005012261830023.html) | 174.26 (same kit) |
