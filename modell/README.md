@@ -1,0 +1,42 @@
+# Bakken til krysset (3D-print)
+
+Bakken er laget rett fra OpenStreetMap-dataene for Fjøsangerveien × Lungegårdskaien / Agnes Mowinckels gate, med samme geometri som koblingsnettet.
+
+![oversikt](stl/oversikt.png)
+
+![3D](stl/3d_hele.png)
+
+## Hva du får (standard: 1:350, Bambu P1S)
+
+| Fil | Antall | Hva |
+|---|---|---|
+| `stl/flis_A1.stl` | 1 | nordvest |
+| `stl/flis_A2.stl` | 1 | nordøst (elektronikken står under her) |
+| `stl/flis_B1.stl` | 1 | sørvest |
+| `stl/flis_B2.stl` | 1 | sørøst |
+| `stl/ben.stl` | 9 | ben, 50 mm høye |
+
+* Hele krysset blir 429 × 400 mm. Hver flis er 214 × 200 mm, og tykkelsen er 3,5 mm vegbane pluss 1,5 mm fortau.
+* Vegbanen ligger lavest. Fortau, refuger og øyer stikker 1,5 mm opp, så fortauskantene kommer automatisk.
+* Feltlinjer, stopplinjer, gangfelt og bybaneskinner er 0,4 mm dype riller. Fyll dem med hvit maling eller tusj.
+* Hull: 8 mastehull (L1–L8, 6,5 mm) og 8 sensorhull (S1–S8, 7 mm). Ledningene går rett ned gjennom hullene og under plata.
+* Hver flis har et M3-hull 8 mm inn fra hvert hjørne, med forsenkning til senkskrue. Benene står under hjørnene og holder flisene sammen: der fire fliser møtes, tar ett ben alle fire.
+
+## Printing
+
+* **Fliser:** legg dem flatt med fortauet opp. Det trengs ingen support. 0,2 mm lagtykkelse og 15 % infill holder fint.
+* **Ben:** print dem stående (foten ned). Det trengs ingen support. Toppen bygger bro over armene på krysset.
+* **Montering:** M3 × 12 senkskrue ovenfra gjennom flisa og benets topp, med mutter under. Det trengs 4 skruer i midten, 2 på hver kantskjøt og 1 i hvert hjørne, altså 16 skruer og muttere.
+
+## Lage den på nytt med andre mål
+
+```
+pip install shapely manifold3d numpy matplotlib
+python3 lag_bakke.py --help
+python3 lag_bakke.py --skala 300 --mast 8 --sensor 10 --benhoyde 60
+python3 lag_bakke.py --utrykning        # tar med hull til utrykningslampa
+```
+
+Skriptet deler opp i så mange fliser som trengs (`--flis 240` er største side) og sier fra hvis et hull havner nær en skjøt.
+
+Kartdata © OpenStreetMap-bidragsytere (ODbL).
