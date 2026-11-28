@@ -56,7 +56,7 @@ Prices are AliExpress prices in NOK, before shipping. Kit prices are for the who
 | 74HC32 quad OR (DIP-14) | 3 | OR trees and alarm collection | [AliExpress](https://www.aliexpress.com/item/1005006595599045.html) | 59.17 (same kit) |
 | 74HC08 quad AND (DIP-14) | 2 | Alarms K1–K6 | [AliExpress](https://www.aliexpress.com/item/1005006595599045.html) | 59.17 (same kit) |
 | 74HC14 hex Schmitt inverter (DIP-14) | 1 | Clean signal after RC filter; 555 reset | [AliExpress](https://www.aliexpress.com/item/1005006595599045.html) | 59.17 (same kit) |
-| NE555 timer (DIP-8) | 1 | Flashing yellow (~1 Hz) | **MISSING** |  |
+| NE555 timer (DIP-8) | 1 | Flashing yellow (~1 Hz) | [AliExpress](https://www.aliexpress.com/item/1005006067125181.html) | 21.14 |
 | DIP-14 IC socket | 6 | Sockets for logic ICs | [AliExpress](https://www.aliexpress.com/item/1005012261830023.html) | 174.26 (same kit) |
 | DIP-8 IC socket | 1 | Socket for NE555 | [AliExpress](https://www.aliexpress.com/item/1005012261830023.html) | 174.26 (same kit) |
 | Relay 5 V SPDT | 2 | Relay 1 latch; relay 2 cuts emitter bus | [AliExpress](https://www.aliexpress.com/item/1005011929532418.html) | 31.19 (kit) |
