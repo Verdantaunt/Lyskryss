@@ -8,6 +8,8 @@ Behovsstyrt lyskryss med Arduino Uno. Modell av **Fjøsangerveien × Lungegårds
 
 8 klynger (signalgrupper), 24 lys via tre 74HC595-skiftregistre, én sensor per klynge, og en konfliktvakt i hardware som Arduinoen ikke har noe den skulle sagt over. Klyngen som har ventet lengst får grønt neste. Bygges og testes først i Tinkercad, så fysisk.
 
+*Koblingsskjemaene er generert med AI (Claude).*
+
 ![Krysset sett ovenfra med lys, sensorer og kabelføring](docs/bilder/plata.png)
 
 ## Kort fortalt
@@ -52,7 +54,6 @@ Start med `test_skiftregister/test_skiftregister.ino` for å sjekke at alle 24 l
 | [`docs/koblingsguide.md`](docs/koblingsguide.md) | Hver ledning, i rekkefølgen du bør koble dem |
 | [`docs/konfliktvakt.md`](docs/konfliktvakt.md) | Sikkerhetskretsen: porter, filter, releer og 555 |
 | [`docs/koblingsnett.html`](docs/koblingsnett.html) | Fullt koblingsnett (last ned og åpne i nettleseren) |
-| [`modell/bakke.step`](modell/bakke.step) | 3D-modell av bakken |
 | [`BOM.csv`](BOM.csv) | Deleliste |
 | [`verktoy/sjekk_faser.py`](verktoy/sjekk_faser.py) | Sjekker at ingen fase lar to konflikterende klynger ha grønt |
 

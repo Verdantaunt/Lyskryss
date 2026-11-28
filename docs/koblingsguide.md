@@ -4,6 +4,8 @@ Hver ledning i hele krysset, i den rekkefølgen du bør koble dem. **Test etter 
 
 Det fulle koblingsnettet (plata, hovedkortet, vakt-kortet og pluggene) ligger i [`koblingsnett.html`](koblingsnett.html). Last ned og åpne i nettleseren, GitHub viser ikke HTML.
 
+*Skjemaet under er generert med AI (Claude).*
+
 ![Hovedkortet](bilder/hovedkort.png)
 
 ## Oversikt

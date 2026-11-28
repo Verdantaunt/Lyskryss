@@ -4,6 +4,8 @@ Egen hardware som ser på hva lysene faktisk gjør. To klynger som aldri får ha
 
 Krasjer koden, er `FASER` feil eller kortslutter en ledning, tar vakta det uansett. Ekte kryss har det samme og kaller det *conflict monitor*.
 
+*Skjemaet under er generert med AI (Claude).*
+
 ![Konfliktvakt-kortet](bilder/konfliktvakt-kort.png)
 
 ## Flyten
