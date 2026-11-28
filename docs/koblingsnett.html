@@ -256,7 +256,7 @@ body.nofs-scroll{overflow:hidden}
 <text x="658" y="79" class="h-t">Elektronikkboks</text>
 <text x="658" y="100" class="s-t">Hovedkort: Arduino + 3× 74HC595 + 24 drivere</text>
 <text x="658" y="117" class="s-t">Vakt-kort: 5 portbrikker, 74HC14, 555, 2 releer</text>
-<text x="658" y="134" class="s-t">Utrykningsknapp (A2) og reset-knapp på lokket</text>
+<text x="658" y="134" class="s-t">Utrykningskort (2× 555), knapper på lokket</text>
 <rect x="658" y="149" width="136" height="104" rx="4" class="sub"/><text x="726" y="205" class="c-t">Hovedkort</text>
 <rect x="810" y="149" width="136" height="104" rx="4" class="sub"/><text x="878" y="205" class="c-t">Konfliktvakt</text>
 <path d="M794 201H810" class="flat"/>
@@ -301,7 +301,7 @@ body.nofs-scroll{overflow:hidden}
 <g transform="translate(664.4 397.3)"><circle r="6.5" class="mast"/><g transform="rotate(-264)"><rect x="-5" y="-27" width="10" height="24" rx="3" class="head"/><circle cy="-22" r="2.6" class="lr"/><circle cy="-15" r="2.6" class="ly"/><circle cy="-8" r="2.6" class="lg"/></g><text x="0" y="-38" class="lamp-t" text-anchor="middle">L5 · k5 høyre</text></g>
 <g transform="translate(491.1 515.8)"><circle r="6.5" class="mast"/><g transform="rotate(-104)"><rect x="-5" y="-27" width="10" height="24" rx="3" class="head"/><circle cy="-22" r="2.6" class="lr"/><circle cy="-15" r="2.6" class="ly"/><circle cy="-8" r="2.6" class="lg"/></g><text x="-12" y="18" class="lamp-t" text-anchor="end">L7 · k7 høyre</text></g>
 <g transform="translate(481.8 478.6)"><circle r="6.5" class="mast"/><g transform="rotate(-104)"><rect x="-5" y="-27" width="10" height="24" rx="3" class="head"/><circle cy="-22" r="2.6" class="lr"/><circle cy="-15" r="2.6" class="ly"/><circle cy="-8" r="2.6" class="lg"/></g><text x="-4" y="-32" class="lamp-t" text-anchor="end">L8 · k8 rett fram + venstre</text></g>
-<g transform="translate(689.3 678.0)"><circle r="6.5" class="mast"/><rect x="-5" y="-19" width="10" height="14" rx="3" class="head"/><circle cy="-12" r="3.5" class="lr"/><text x="12" y="10" class="lamp-t" text-anchor="start">U · utrykning (D12)</text></g>
+<g transform="translate(689.3 678.0)"><circle r="6.5" class="mast"/><rect x="-5" y="-19" width="10" height="14" rx="3" class="head"/><circle cy="-12" r="3.5" class="lr"/><text x="12" y="10" class="lamp-t" text-anchor="start">U · utrykning (eget 555-kort)</text></g>
 <text x="119" y="372" class="bun-t">N-bunt</text><text x="119" y="386" class="bun-s">L1, L2, S1, S2</text>
 <text x="804" y="516" class="bun-t">Ø-bunt</text><text x="804" y="530" class="bun-s">L5, L6, S5, S6</text>
 <text x="741" y="777" class="bun-t">S-bunt</text><text x="741" y="791" class="bun-s">L3, L4, S3, S4</text>
@@ -363,20 +363,8 @@ body.nofs-scroll{overflow:hidden}
 <circle cx="290" cy="40" r="3" class="dot v5f"/><circle cx="300" cy="56" r="3" class="dot gndf"/>
 <path d="M352 40V45M344 45H360M344 50H360M352 50V56" class="w"/><circle cx="352" cy="40" r="2.5" class="dot v5f"/><circle cx="352" cy="56" r="2.5" class="dot gndf"/>
 <text x="352" y="30" class="mini" text-anchor="middle">470 µF</text>
-<circle cx="290" cy="520" r="3.5" class="pin"/><text x="282" y="524" class="apin" text-anchor="end">D11</text>
+<circle cx="290" cy="520" r="3.5" class="pin"/><text x="282" y="524" class="apin" text-anchor="end">A3</text>
 <path d="M290 520H350" class="feil"/><text x="300" y="514" class="lbl feilt">FEIL</text>
-<circle cx="290" cy="560" r="3.5" class="pin"/><text x="282" y="564" class="apin" text-anchor="end">D12</text>
-<path d="M290 560H330V740" class="w"/>
-<rect x="324" y="740" width="12" height="30" rx="2" class="res"/><text x="342" y="760" class="mini">220 Ω</text>
-<path d="M330 770V800" class="w"/>
-<circle cx="290" cy="600" r="3.5" class="pin"/><text x="282" y="604" class="apin" text-anchor="end">A2</text>
-<path d="M290 600H300V760" class="w"/>
-<g transform="translate(300 760)"><path d="M0 0V6M0 24V30" class="w"/><circle cy="6" r="2" class="pin"/><circle cy="24" r="2" class="pin"/><path d="M-6 4L6 22" class="w"/><path d="M-10 14H-4" class="w"/></g>
-<g transform="translate(300 790)"><path d="M-8 0H8M-5 4H5M-2 8H2" class="gnd"/></g>
-<text x="250" y="780" class="mini" text-anchor="end">Utryknings-</text><text x="250" y="792" class="mini" text-anchor="end">knapp</text>
-<rect x="316" y="800" width="44" height="22" rx="3" class="plug"/><circle cx="330" cy="811" r="3" class="pin"/><circle cx="348" cy="811" r="3" class="pin"/>
-<path d="M348 811V830" class="gnd"/><g transform="translate(348 830)"><path d="M-8 0H8M-5 4H5M-2 8H2" class="gnd"/></g>
-<text x="338" y="856" class="plug-t">J10 → U</text>
 <rect x="34" y="408" width="30" height="236" rx="3" class="plug"/>
 <path d="M49 420H110" class="sen"/>
 <circle cx="49" cy="420" r="3" class="pin"/><circle cx="110" cy="420" r="3.5" class="pin"/>
@@ -1105,26 +1093,169 @@ body.nofs-scroll{overflow:hidden}
 <text x="1312" y="536" class="lbl">10 µF</text><text x="1312" y="549" class="mini">TC – GND (minus mot GND)</text>
 <text x="1312" y="566" class="lbl">10 nF</text><text x="1312" y="579" class="mini">CTRL – GND</text>
 <text x="1312" y="596" class="lbl">BLINK</text><text x="1312" y="609" class="mini">→ J11, 8× 1N4148 på hovedkortet</text>
-<text x="1312" y="626" class="lbl">BLINK-EN</text><text x="1312" y="639" class="mini">74HC14 p6, også til Arduino D11</text>
+<text x="1312" y="626" class="lbl">BLINK-EN</text><text x="1312" y="639" class="mini">74HC14 p6, også til Arduino A3</text>
 <text x="24" y="736" class="mini">Etikett med samme navn = samme ledning. Pinne 1 sitter nederst til venstre når hakket peker mot venstre.</text>
 </svg></div>
 </section>
 
 <section>
-  <h2>4. Pluggene</h2>
+  <h2>4. Utrykningskortet</h2>
+  <p>Helt frittstående: to NE555 og en transistor, ingen ledning til Arduinoen. Trykk på knappen, så blinker lampa i ca. 11 sekunder og slukker av seg selv. Full forklaring og byggeoppskrift for Tinkercad står i <code>docs/utrykning.md</code>.</p>
+  <div class="figbox"><svg viewBox="0 0 1460 660" class="fig" role="img" aria-label="Utrykningskortet: to NE555 som får utrykningslampa til å blinke i ca. 11 sekunder etter et knappetrykk">
+<rect x="4" y="4" width="1452" height="652" rx="10" class="board"/>
+<text x="30" y="40" class="h-t">Utrykningskort: 2× NE555, ingen kobling til Arduinoen</text>
+<path d="M60 70H1210" class="v5 thick"/><text x="54" y="74" class="rail-t v5t" text-anchor="end">5 V</text>
+<path d="M60 580H1210" class="gnd thick"/><text x="54" y="584" class="rail-t gndt" text-anchor="end">GND</text>
+<path d="M90 70V316M90 324V580" class="w"/>
+<path d="M78 316H102M78 324H102" class="w2"/>
+<text x="106" y="324" class="mini"></text>
+<circle cx="90" cy="70" r="3" class="dot v5f"/>
+<circle cx="90" cy="580" r="3" class="dot gndf"/>
+<path d="M140 70V316M140 324V580" class="w"/>
+<path d="M128 316H152M128 324H152" class="w2"/>
+<text x="156" y="324" class="mini"></text>
+<circle cx="140" cy="70" r="3" class="dot v5f"/>
+<circle cx="140" cy="580" r="3" class="dot gndf"/>
+<text x="115" y="350" class="mini" text-anchor="middle" style="paint-order:stroke;stroke:var(--board);stroke-width:5px">100 nF ×2</text>
+<text x="115" y="362" class="mini" text-anchor="middle" style="paint-order:stroke;stroke:var(--board);stroke-width:5px">(én tett ved hver 555)</text>
+<rect x="330" y="230" width="150" height="190" rx="4" class="ic"/>
+<path d="M398 230A7 7 0 0 0 412 230" class="notch"/>
+<text x="405" y="323" class="ic-t">555 #1</text>
+<text x="405" y="339" class="ic-s">timer ≈ 11 s</text>
+<path d="M310 260H330" class="w"/>
+<text x="336" y="263" class="pn" style="text-anchor:start">7 DIS</text>
+<path d="M310 300H330" class="w"/>
+<text x="336" y="303" class="pn" style="text-anchor:start">6 THR</text>
+<path d="M310 390H330" class="w"/>
+<text x="336" y="393" class="pn" style="text-anchor:start">2 TRIG</text>
+<path d="M370 210V230" class="w"/>
+<text x="370" y="244" class="pn">4 RES</text>
+<path d="M440 210V230" class="w"/>
+<text x="440" y="244" class="pn">8 VCC</text>
+<path d="M370 420V440" class="w"/>
+<text x="370" y="414" class="pn">1 GND</text>
+<path d="M440 420V440" class="w"/>
+<text x="440" y="414" class="pn">5 CTRL</text>
+<path d="M480 330H500" class="w"/>
+<text x="474" y="333" class="pn" style="text-anchor:end">3 OUT</text>
+<path d="M370 210V70M440 210V70" class="w"/>
+<circle cx="370" cy="70" r="3" class="dot v5f"/>
+<circle cx="440" cy="70" r="3" class="dot v5f"/>
+<path d="M370 440V580" class="w"/>
+<circle cx="370" cy="580" r="3" class="dot gndf"/>
+<path d="M440 440V476M440 484V580" class="w"/>
+<path d="M428 476H452M428 484H452" class="w2"/>
+<text x="456" y="484" class="mini">10 nF</text>
+<circle cx="440" cy="580" r="3" class="dot gndf"/>
+<path d="M290 70V120M290 170V300M310 260H290M310 300H290M290 300V480M290 488V580" class="w"/>
+<rect x="284" y="120" width="12" height="50" rx="2" class="res"/>
+<text x="302" y="149" class="mini" text-anchor="start">100 kΩ</text>
+<path d="M278 480H302M278 488H302" class="w2"/>
+<text x="270" y="478" class="mini">+</text>
+<text x="306" y="488" class="mini">100 µF</text>
+<circle cx="290" cy="70" r="3" class="dot v5f"/>
+<circle cx="290" cy="260" r="3" class="dot"/>
+<circle cx="290" cy="300" r="3" class="dot"/>
+<circle cx="290" cy="580" r="3" class="dot gndf"/>
+<path d="M210 70V120M210 170V450M210 480V580" class="w"/>
+<rect x="204" y="120" width="12" height="50" rx="2" class="res"/>
+<text x="198" y="149" class="mini" text-anchor="end">10 kΩ</text>
+<circle cx="210" cy="70" r="3" class="dot v5f"/>
+<circle cx="210" cy="390" r="3" class="dot"/>
+<circle cx="210" cy="580" r="3" class="dot gndf"/>
+<path d="M210 390H284A6 6 0 0 1 296 390H310" class="w"/>
+<g transform="translate(210 450)"><circle cy="0" r="2" class="pin"/><circle cy="30" r="2" class="pin"/><path d="M-6 2L8 26" class="w"/><path d="M-12 14H-2" class="w"/></g>
+<text x="196" y="500" class="mini" text-anchor="end">Utrykningsknapp</text>
+<text x="196" y="512" class="mini" text-anchor="end">(på lokket)</text>
+<path d="M500 330H620V180H694A6 6 0 0 1 706 180H800V210" class="w2"/>
+<text x="512" y="324" class="lbl">TIMER</text>
+<text x="628" y="200" class="mini">høy i ≈ 11 s</text>
+<rect x="760" y="230" width="150" height="190" rx="4" class="ic"/>
+<path d="M828 230A7 7 0 0 0 842 230" class="notch"/>
+<text x="835" y="323" class="ic-t">555 #2</text>
+<text x="835" y="339" class="ic-s">blinker ≈ 1 Hz</text>
+<path d="M740 270H760" class="w"/>
+<text x="766" y="273" class="pn" style="text-anchor:start">7 DIS</text>
+<path d="M740 360H760" class="w"/>
+<text x="766" y="363" class="pn" style="text-anchor:start">6 THR</text>
+<path d="M740 390H760" class="w"/>
+<text x="766" y="393" class="pn" style="text-anchor:start">2 TRIG</text>
+<path d="M800 210V230" class="w"/>
+<text x="800" y="244" class="pn">4 RES</text>
+<path d="M870 210V230" class="w"/>
+<text x="870" y="244" class="pn">8 VCC</text>
+<path d="M800 420V440" class="w"/>
+<text x="800" y="414" class="pn">1 GND</text>
+<path d="M870 420V440" class="w"/>
+<text x="870" y="414" class="pn">5 CTRL</text>
+<path d="M910 330H930" class="w"/>
+<text x="904" y="333" class="pn" style="text-anchor:end">3 OUT</text>
+<path d="M870 210V70" class="w"/>
+<circle cx="870" cy="70" r="3" class="dot v5f"/>
+<path d="M800 440V580" class="w"/>
+<circle cx="800" cy="580" r="3" class="dot gndf"/>
+<path d="M870 440V476M870 484V580" class="w"/>
+<path d="M858 476H882M858 484H882" class="w2"/>
+<text x="886" y="484" class="mini">10 nF</text>
+<circle cx="870" cy="580" r="3" class="dot gndf"/>
+<path d="M700 70V100M700 140V270H740M700 270V280M700 330V360H740M720 390H740M720 390V360M700 360V480M700 488V580" class="w"/>
+<rect x="694" y="100" width="12" height="40" rx="2" class="res"/>
+<text x="712" y="124" class="mini" text-anchor="start">10 kΩ</text>
+<rect x="694" y="280" width="12" height="50" rx="2" class="res"/>
+<text x="688" y="309" class="mini" text-anchor="end">68 kΩ</text>
+<path d="M688 480H712M688 488H712" class="w2"/>
+<text x="680" y="478" class="mini">+</text>
+<text x="716" y="488" class="mini">10 µF</text>
+<circle cx="700" cy="70" r="3" class="dot v5f"/>
+<circle cx="700" cy="270" r="3" class="dot"/>
+<circle cx="700" cy="360" r="3" class="dot"/>
+<circle cx="720" cy="360" r="3" class="dot"/>
+<circle cx="700" cy="580" r="3" class="dot gndf"/>
+<path d="M930 330H1000M1050 330H1115" class="w"/>
+<rect x="1000" y="324" width="50" height="12" rx="2" class="res"/><text x="1025" y="318" class="mini" text-anchor="middle">1 kΩ</text>
+<text x="942" y="324" class="lbl">BLINK</text>
+<circle cx="1124" cy="330" r="13" class="npn"/><path d="M1119 321V339" class="w2"/>
+<path d="M1119 325L1129 317V250" class="w"/>
+<path d="M1119 335L1129 343V580" class="w"/><path d="M1129 343L1123 342M1129 343L1127 337" class="w"/>
+<text x="1142" y="334" class="mini">2N2222</text>
+<circle cx="1129" cy="580" r="3" class="dot gndf"/>
+<path d="M1129 210V170H1240" class="w"/>
+<rect x="1123" y="210" width="12" height="40" rx="2" class="res"/>
+<text x="1141" y="234" class="mini" text-anchor="start">220 Ω</text>
+<path d="M1190 70V140H1240" class="v5"/>
+<circle cx="1190" cy="70" r="3" class="dot v5f"/>
+<rect x="1240" y="122" width="26" height="66" rx="3" class="plug"/>
+<circle cx="1253" cy="140" r="3" class="pin"/><circle cx="1253" cy="170" r="3" class="pin"/>
+<text x="1253" y="112" class="plug-t">J10</text>
+<text x="1234" y="136" class="mini" text-anchor="end">+5 V</text>
+<text x="1234" y="166" class="mini" text-anchor="end">U</text>
+<path d="M1266 140H1380V200M1266 170H1330V250H1380V216" class="ucab"/>
+<path d="M1372 200H1388L1380 214Z" class="dio"/><path d="M1372 215H1388" class="w2"/>
+<path d="M1394 200l10 -8M1398 210l10 -8" class="w"/>
+<rect x="1350" y="180" width="70" height="56" rx="6" fill="none" class="w" stroke-dasharray="3 3"/>
+<text x="1385" y="276" class="mini" text-anchor="middle">Lampe U i masta</text>
+<text x="1385" y="288" class="mini" text-anchor="middle">(rød LED)</text>
+<text x="30" y="616" class="mini">Trykk → 555 #1 gir høy ut i T = 1,1 · 100 kΩ · 100 µF ≈ 11 s → 555 #2 slipper RESET og blinker (≈ 1 Hz) → lampa blinker. Når tida er ute, går RESET lav og lampa slukker.</text>
+<text x="30" y="632" class="mini">5 V og GND fra samme skinne som resten av boksen. Felles anode: lampa får fast 5 V, transistoren trekker katoden ned. Linjer som hopper over hverandre har ingen kontakt.</text>
+<text x="1430" y="648" class="mini" text-anchor="end">AI-generert skjema (Claude)</text>
+</svg></div>
+</section>
+
+<section>
+  <h2>5. Pluggene</h2>
   <div class="tbl"><table>
   <thead><tr><th>Plugg</th><th>Går til</th><th>Pinner</th><th>Kabel</th></tr></thead>
   <tbody>
   <tr><td>J1–J8</td><td>Lampe L1–L8 (klynge 1–8)</td><td>+5 V · R · Gu · Gr</td><td>4 ledere regnbuekabel</td></tr>
   <tr><td>J9</td><td>Sensorer S1–S8</td><td>S1 D2 · S2 D3 · S3 D4 · S4 D5 · S5 D6 · S6 D7 · S7 A0 · S8 A1 · 5V · GND</td><td>3 ledere per sensor (knapp bruker bare signal + GND)</td></tr>
-  <tr><td>J10</td><td>Utrykningslampe U</td><td>D12 via 220 Ω · GND</td><td>2 ledere</td></tr>
+  <tr><td>J10</td><td>Utrykningslampe U (fra utrykningskortet)</td><td>+5 V · U (2N2222 via 220 Ω)</td><td>2 ledere</td></tr>
   <tr><td>J11</td><td>Hovedkort ↔ vakt-kort</td><td>G1–G8 · BLINK · EBUS · GND</td><td>11 ledere flatkabel på kortet</td></tr>
-  <tr><td>D11</td><td>FEIL-signal til Arduino</td><td>74HC14 pinne 6, høy = feil</td><td>1 leder</td></tr>
+  <tr><td>A3</td><td>FEIL-signal til Arduino</td><td>74HC14 pinne 6, høy = feil</td><td>1 leder</td></tr>
   </tbody></table></div>
 </section>
 
 <section>
-  <h2>5. Alle 24 lyskanalene</h2>
+  <h2>6. Alle 24 lyskanalene</h2>
   <div class="tbl"><table>
   <thead><tr><th>Bit</th><th>595-pinne</th><th>Klynge</th><th>Farge</th><th>Plugg</th><th>Emitter til</th><th>Ekstra</th></tr></thead>
   <tbody><tr class="cR"><td>0</td><td>#1 pinne 15</td><td>1</td><td><span class="sw r"></span>Rød</td><td>J1</td><td>Emitterbuss</td><td></td></tr>
@@ -1157,11 +1288,11 @@ body.nofs-scroll{overflow:hidden}
   <div class="card warn">
     <h3>Antakelser jeg har gjort (si fra hvis noe er feil)</h3>
     <ul>
-      <li><b>Felles anode på lampene</b>, som Koblingsguiden. Da må 220 Ω sitte mellom kollektoren og pluggen i stedet for på anodesiden. Samme strøm, bare flyttet. Velger du felles katode, må hele kanalen tegnes om.</li>
+      <li><b>Felles anode på lampene</b> (bestemt 28. nov). 220 Ω sitter mellom kollektoren og pluggen i stedet for på anodesiden. Samme strøm, bare flyttet.</li>
       <li><b>De 8 blink-diodene sitter på hovedkortet</b>, ved hver gule kanal, matet av én BLINK-ledning fra 555 pinne 3. Elektrisk det samme som i guiden, men 1 ledning over i stedet for 8.</li>
-      <li><b>FEIL til Arduino på D11</b>, men <code>test_konfliktvakt.ino</code> leser A3. En av dem må endres.</li>
+      <li><b>FEIL til Arduino på A3</b> (bestemt 28. nov). Arduinoen leser bare, den styrer aldri vakta.</li>
       <li><b>Elektronikkboksen i nordøst-hjørnet</b>, der busstasjonen er på ekte. Det er det største tomme feltet på plata. Utrykningsknapp og reset-knapp på lokket.</li>
-      <li><b>Utrykningslampa (D12) på sør-armen</b>, før S4, slik du sa. Den står på østsiden, utenfor svingefeltet til k3. Selve avstanden er anslått.</li>
+      <li><b>Utrykningslampa på sør-armen</b>, drevet av sitt eget 555-kort (ikke Arduinoen), før S4, slik du sa. Den står på østsiden, utenfor svingefeltet til k3. Selve avstanden er anslått.</li>
       <li><b>Mastene står der jeg tror de står.</b> OSM har stopplinjene, ikke selve mastene. Sjekk fra Bybanen neste gang du kjører forbi.</li><li><b>S7 og S8 deler ett felt.</b> På ekte er det bare ett felt inn fra Agnes Mowinckels gate, for både høyre (k7) og rett fram/venstre (k8). Ekte kryss kan ikke vite hvor bilen skal før den svinger. I modellen ligger S7 i høyre halvdel og S8 i venstre, så du må sette lekebilen på riktig side. Alternativ: slå k7 og k8 sammen til én sensor.</li><li><b>S1 ligger i midterste rett fram-felt</b>, S4 også. Det er tre felt rett fram begge veier, men én sensor per klynge holder.</li>
     </ul>
   </div>
@@ -1173,7 +1304,7 @@ body.nofs-scroll{overflow:hidden}
       <li>1N4007 over relespolene med stripa mot 5 V. Feil vei = kortslutning når releet slår inn.</li>
       <li>2N2222 og BC547 har forskjellig benrekkefølge. Hold musa over benet i Tinkercad.</li>
       <li>Fysisk: lys og releer på ekstern 5 V, Arduino på USB, <b>felles jord, ikke felles pluss</b>.</li>
-      <li>100 nF ved hver IC (10 stk.) og 470 µF over skinna.</li>
+      <li>100 nF ved hver IC (12 stk. med utrykningskortet) og 470 µF over skinna.</li>
     </ul>
   </div>
 </section>

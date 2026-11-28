@@ -112,7 +112,7 @@ Tinkercad har bare SPDT-relé, derfor to releer med spolene i parallell.
 
 Driverens kollektor er høy i normal drift og lav ved feil (holdt nede av rele 1). Inverteren snur det, så 555-ens reset er lav (av) i normal drift og høy (blinker) ved feil.
 
-**Ekstra:** vil du at Arduinoen skal *vite* om feilen, koble 74HC14 pinne 6 til D11. Høy = feil. Lese, ikke styre.
+**Feilsignal til Arduinoen:** koble 74HC14 pinne 6 til **A3**. Høy = feil. `lyskryss.ino` skriver det i Serial Monitor. Lese, ikke styre.
 
 ## Test den med vilje
 

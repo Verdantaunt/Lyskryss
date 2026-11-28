@@ -26,7 +26,13 @@ Send a signal to the controller at the light you want to turn green (this will m
 
 ![Conflict monitor](docs/images/conflict-monitor.png)
 
+![Emergency light board](docs/images/emergency-board.png)
+
 Full diagram: `docs/koblingsnett.html`. Wiring guide, phases and conflict monitor notes are in `docs/` (Norwegian).
+
+- Lights are **common anode**: one shared +5 V per signal head, the transistor pulls each cathode low.
+- The conflict monitor's fault signal goes to Arduino **A3** (read only).
+- The emergency light is **not** on the Arduino. It has its own board with two NE555s: press the button and it flashes for about 11 s (`docs/utrykning.md`).
 
 ## Files
 
@@ -34,6 +40,7 @@ Full diagram: `docs/koblingsnett.html`. Wiring guide, phases and conflict monito
 - `test_skiftregister/` – test for the 24 lights
 - [`modell/trafikklys_V02.f3d`](modell/trafikklys_V02.f3d) – my 3D model (Fusion 360)
 - [`modell/trafikklys.step`](modell/trafikklys.step) – STEP export of the 3D model
+- `docs/utrykning.md` – emergency light board (2× NE555), Norwegian
 - `verktoy/sjekk_faser.py` – checks that no phase has two conflicting greens
 - `BOM.csv` – parts list
 
@@ -71,6 +78,20 @@ Prices are AliExpress prices in NOK, before shipping. Kit prices are for the who
 | Resistor 68 kΩ | 1 | 555 timing | [AliExpress](https://www.aliexpress.com/item/32636020144.html) | 46.52 (same kit) |
 | Capacitor 10 µF electrolytic | 1 | 555 timing | [AliExpress](https://www.aliexpress.com/item/1005011558946314.html) | 54.92 (kit) |
 | Capacitor 10 nF ceramic | 1 | 555 control pin | [AliExpress](https://www.aliexpress.com/item/1005012290380278.html) | 87.08 (same kit) |
+| NE555 timer (DIP-8) | 2 | Emergency board: #1 one-shot ~11 s; #2 flasher ~1 Hz | [AliExpress](https://www.aliexpress.com/item/1005006067125181.html) | 21.14 (same pack) |
+| DIP-8 IC socket | 2 | Emergency board: Sockets for the two NE555s | [AliExpress](https://www.aliexpress.com/item/1005012261830023.html) | 174.26 (same kit) |
+| Resistor 100 kΩ | 1 | Emergency board: One-shot timing (T = 1.1·R·C ≈ 11 s) | [AliExpress](https://www.aliexpress.com/item/32636020144.html) | 46.52 (same kit) |
+| Resistor 10 kΩ | 2 | Emergency board: Button pull-up; flasher R1 | [AliExpress](https://www.aliexpress.com/item/32636020144.html) | 46.52 (same kit) |
+| Resistor 68 kΩ | 1 | Emergency board: Flasher R2 | [AliExpress](https://www.aliexpress.com/item/32636020144.html) | 46.52 (same kit) |
+| Resistor 1 kΩ | 1 | Emergency board: Base resistor | [AliExpress](https://www.aliexpress.com/item/32636020144.html) | 46.52 (same kit) |
+| Resistor 220 Ω | 1 | Emergency board: Current limit for the lamp | [AliExpress](https://www.aliexpress.com/item/32636020144.html) | 46.52 (same kit) |
+| Capacitor 100 µF electrolytic | 1 | Emergency board: One-shot timing | [AliExpress](https://www.aliexpress.com/item/1005011558946314.html) | 54.92 (same kit) |
+| Capacitor 10 µF electrolytic | 1 | Emergency board: Flasher timing | [AliExpress](https://www.aliexpress.com/item/1005011558946314.html) | 54.92 (same kit) |
+| Capacitor 10 nF ceramic | 2 | Emergency board: 555 control pins | [AliExpress](https://www.aliexpress.com/item/1005012290380278.html) | 87.08 (same kit) |
+| Capacitor 100 nF ceramic | 2 | Emergency board: Decoupling at each 555 | [AliExpress](https://www.aliexpress.com/item/1005012290380278.html) | 87.08 (same kit) |
+| NPN transistor 2N2222 | 1 | Emergency board: Lamp driver | [AliExpress](https://www.aliexpress.com/item/1005001786519875.html) | 11.62 (same pack) |
+| LED red 5 mm | 1 | Emergency board: Emergency lamp U | [AliExpress](https://www.aliexpress.com/item/1005006015810729.html) | 49.34 (same kit) |
+| Push button | 1 | Emergency board: Emergency button on the lid | [AliExpress](https://www.aliexpress.com/item/1005003727070886.html) | 5.52 (same kit) |
 | Capacitor 100 nF ceramic | 6 | Decoupling at each IC | [AliExpress](https://www.aliexpress.com/item/1005012290380278.html) | 87.08 (same kit) |
 | Capacitor 470 µF electrolytic 16 V | 1 | Bulk capacitor on 5 V rail | [AliExpress](https://www.aliexpress.com/item/1005011558946314.html) | 54.92 (same kit) |
 | Power supply 5 V 2 A | 1 | Lights and relays | [AliExpress](https://www.aliexpress.com/item/1005003175825212.html) | 8.28 |
