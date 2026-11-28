@@ -51,11 +51,10 @@ Start med `test_skiftregister/test_skiftregister.ino` for å sjekke at alle 24 l
 | [`docs/klynger-og-faser.md`](docs/klynger-og-faser.md) | Klyngene, konfliktmatrisen, fasene og hvordan neste fase velges |
 | [`docs/koblingsguide.md`](docs/koblingsguide.md) | Hver ledning, i rekkefølgen du bør koble dem |
 | [`docs/konfliktvakt.md`](docs/konfliktvakt.md) | Sikkerhetskretsen: porter, filter, releer og 555 |
-| [`docs/innkjopsliste.md`](docs/innkjopsliste.md) | Alle deler, med reserver |
 | [`docs/koblingsnett.html`](docs/koblingsnett.html) | Fullt koblingsnett (last ned og åpne i nettleseren) |
+| [`modell/bakke.step`](modell/bakke.step) | 3D-modell av bakken |
+| [`BOM.csv`](BOM.csv) | Deleliste |
 | [`verktoy/sjekk_faser.py`](verktoy/sjekk_faser.py) | Sjekker at ingen fase lar to konflikterende klynger ha grønt |
-| [`verktoy/lag_koblingsnett.py`](verktoy/lag_koblingsnett.py) | Lager `koblingsnett.html` på nytt |
-| [`kart/krysset.osm`](kart/krysset.osm) | Kartdata for krysset fra OpenStreetMap |
 
 ## Klynger og faser
 
