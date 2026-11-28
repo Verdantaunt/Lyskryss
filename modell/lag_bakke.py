@@ -41,6 +41,7 @@ ap.add_argument('--skrue', type=float, default=3.4, help='skruehull for ben (M3 
 ap.add_argument('--portal-l4', type=float, default=0, help='L4 henger i en portal: lengde på øverste bjelke mellom hjørneklossene, mm (0 = vanlig mast)')
 ap.add_argument('--portal-kloss', type=float, default=15, help='bredde på hjørneklossene i portalen, mm (bena står midt under dem)')
 ap.add_argument('--portal-ben', type=float, default=14, help='portalbenets tverrmål (kvadratisk), mm. Hullet blir 0,4 mm større')
+ap.add_argument('--portal-roter', type=float, default=0, help='ekstra rotasjon (grader) rundt origo i *_portal_origo-filene, f.eks. 180 for å snu')
 ap.add_argument('--bare-fusion', action='store_true', help='lag bare STEP + DXF (ingen fliser, ben eller STL). Nyttig i stor målestokk')
 ap.add_argument('--fusion', action='store_true', help='lag også STEP (solid) og DXF (2D-skisse) til Fusion 360. Krever cadquery og ezdxf')
 ap.add_argument('--ut', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stl'), help='mappe for filene')
@@ -396,7 +397,7 @@ if A.fusion:
     print('bakke_hel.step skrevet')
     if PORTAL:
         pcx, pcy = to_mm(Point(PORTAL[0])).coords[0]
-        hp = hel.translate(cq.Vector(-pcx, -pcy, 0)).rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), -PORTAL[1])
+        hp = hel.translate(cq.Vector(-pcx, -pcy, 0)).rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), -PORTAL[1] + A.portal_roter)
         cq.exporters.export(cq.Workplane().add(hp), os.path.join(A.ut, 'bakke_hel_portal_origo.step'))
         print('bakke_hel_portal_origo.step skrevet (origo midt i L4-portalen, bjelken langs X)')
     for i in ([] if A.bare_fusion else range(NX)):
@@ -466,7 +467,7 @@ if A.fusion:
     if PORTAL:
         pcx, pcy = to_mm(Point(PORTAL[0])).coords[0]
         lag_dxf('bakke_skisse_portal_origo.dxf',
-                lambda g: affinity.rotate(affinity.translate(g, -pcx, -pcy), -PORTAL[1], origin=(0, 0)))
+                lambda g: affinity.rotate(affinity.translate(g, -pcx, -pcy), -PORTAL[1] + A.portal_roter, origin=(0, 0)))
 
 # ------------------------------------------------------------------ oversikt.png
 import matplotlib
