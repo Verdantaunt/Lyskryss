@@ -18,7 +18,7 @@ DIP-14 IC socket,6,1,Conflict monitor,Sockets for logic ICs,https://www.aliexpre
 DIP-8 IC socket,1,1,Conflict monitor,Socket for NE555,https://www.aliexpress.com/item/1005012261830023.html,174.26 (same kit)
 Relay 5 V SPDT,2,0,Conflict monitor,Relay 1 latch; relay 2 cuts emitter bus,https://www.aliexpress.com/item/1005011929532418.html,31.19 (kit)
 NPN transistor 2N2222,1,1,Conflict monitor,Relay driver,https://www.aliexpress.com/item/1005001786519875.html,11.62 (same pack)
-Diode 1N4007,2,2,Conflict monitor,Flyback diode per relay coil,MISSING,
+Diode 1N4007,2,2,Conflict monitor,Flyback diode per relay coil,https://www.aliexpress.com/item/1005009089638437.html,11.14 (pick 1N4007 variant)
 Diode 1N4148,16,4,Conflict monitor,Diode-OR on yellow transistor bases,https://www.aliexpress.com/item/1005011766943016.html,19.67
 Push button NC (normally closed),1,0,Conflict monitor,Reset,https://www.aliexpress.com/item/1005013105921664.html,35.73 (kit)
 Resistor 100 kΩ,1,1,Conflict monitor,RC filter (~0.2 s),https://www.aliexpress.com/item/32636020144.html,46.52 (same kit)
