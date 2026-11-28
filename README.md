@@ -4,7 +4,7 @@
 
 ## What is it?
 
-This is a light intersection model based on a real Norwegian light intersection. It features a total of 8 light groups (Green, Yellow, and Red), which is a total of 24 individually controllable lights connected in parallel. It also features hardwired protection against colliding lights turning on at the same time.
+This is a light intersection model based on a real Norwegian light intersection. It features a total of 8 light groups (Green, Yellow, and Red), which is a total of 24 individually controllable lights. It also features hardwired protection against colliding lights turning on at the same time.
 
 ## Why I made it
 
