@@ -1,7 +1,7 @@
 <title>Lyskryss koblingsnett</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+
+
 <style>
 :root{
   --bg:#f3f5f2; --fg:#1d2621; --muted:#5d6b63; --panel:#ffffff; --hair:#d5ddd7;
@@ -142,6 +142,36 @@ code{font-family:var(--ff-m);font-size:.86em;background:var(--board);padding:1px
 .figbox.fs svg{min-width:0;flex:1;width:100%;height:100%;touch-action:none}
 body.nofs-scroll{overflow:hidden}
 @media (max-width:600px){h1{font-size:1.6rem}}
+/* Klassisk skjemastil: hvit bakgrunn, svarte linjer, enkel font */
+:root,:root[data-theme="dark"]{
+  --bg:#fff; --fg:#000; --muted:#333; --panel:#fff; --hair:#000;
+  --board:#fff; --plate:#fff; --road:#d9d9d9; --roadline:#fff; --busl:#bfbfbf; --minor:#eee; --railc:#666;
+  --wire:#000; --v5:#000; --gnd:#000; --clk:#000; --lat:#000; --dat:#000;
+  --r:#000; --y:#000; --g:#000; --eb:#000; --blink:#000; --sen:#000;
+  --ic:#fff; --ict:#000; --accent:#000; --feil:#000;
+  --ff-h:Arial,Helvetica,sans-serif; --ff-b:Arial,Helvetica,sans-serif; --ff-m:"Courier New",Courier,monospace; color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#fff; --fg:#000; --muted:#333; --panel:#fff; --hair:#000;
+  --board:#fff; --plate:#fff; --road:#d9d9d9; --roadline:#fff; --busl:#bfbfbf; --minor:#eee; --railc:#666;
+  --wire:#000; --v5:#000; --gnd:#000; --clk:#000; --lat:#000; --dat:#000;
+  --r:#000; --y:#000; --g:#000; --eb:#000; --blink:#000; --sen:#000;
+  --ic:#fff; --ict:#000; --accent:#000; --feil:#000; color-scheme:light}}
+.ic{fill:#fff;stroke:#000;stroke-width:1.4}
+.figbox,.card,.tbl{border-radius:0}
+.ard{fill:#fff;stroke:#000;stroke-width:1.6}
+.ard-t,.apin{fill:#000!important}
+.usb{fill:#fff;stroke:#000}
+.tag{fill:#fff!important;stroke:#000;stroke-width:1}
+.tag-t{fill:#000!important;font-weight:400}
+.cmp-n{fill:#000}
+.lr,.ly,.lg{fill:#fff;stroke:#000;stroke-width:1}
+.head{fill:#fff;stroke:#000}
+.lamp-t{stroke:#fff}
+.ic-s,.pn{opacity:1}
+.h-t,.lbl,.ic-t,.rail-t,.bun-t,.sen-t,.plug-t,.c-t,.cmp-t,.lamp-t{font-weight:400}
+.road-t{fill:#555!important;font-weight:400;letter-spacing:0}
+.coil{fill:#fff}
+
 </style>
 <div class="wrap">
 <header>

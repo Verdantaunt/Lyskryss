@@ -2,6 +2,8 @@
 
 Hvordan krysset er delt opp, og hvorfor ingen biler (i teorien) krasjer.
 
+*Skjemaet under er generert med AI (Claude).*
+
 ![Plata sett ovenfra](bilder/plata.png)
 
 ## Ordliste

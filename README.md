@@ -18,6 +18,8 @@ Send a signal to the controller at the light you want to turn green (this will m
 
 ## Wiring
 
+*The wiring diagrams below were generated with AI (Claude).*
+
 ![Junction layout](docs/bilder/plata.png)
 
 ![Main board](docs/bilder/hovedkort.png)
