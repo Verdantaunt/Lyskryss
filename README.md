@@ -14,6 +14,8 @@ I made this partly to prepare for my immersion project at school, but also just 
 
 Send a signal to the controller at the light you want to turn green (this will most likely be done by a sensor like a hall sensor or button). The microcontroller will put your light in a queue, and give you green when ready. 
 
+![Signal gantry, 3D model](modell/portal.png)
+
 ## Wiring
 
 ![Junction layout](docs/bilder/plata.png)
