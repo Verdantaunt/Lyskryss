@@ -4,15 +4,15 @@
 
 ## What is it?
 
-> **TODO:** write this yourself.
+This is a light intersection model based on a real Norwegian light intersection. It features a total of 8 light groups (Green, Yellow, and Red), which is a total of 24 individually controllable lights connected in parallel. It also features hardwired protection against colliding lights turning on at the same time.
 
 ## Why I made it
 
-> **TODO:** write this yourself.
+I made this partly to prepare for my immersion project at school, but also just to learn and have something real to build.
 
 ## How to use it
 
-> **TODO:** write this yourself.
+Send a signal to the controller at the light you want to turn green (this will most likely be done by a sensor like a hall sensor or button). The microcontroller will put your light in a queue, and give you green when ready.
 
 ![3D model of the base](modell/bakke-3d.png)
 
