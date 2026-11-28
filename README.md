@@ -6,15 +6,15 @@
 
 ## What is it?
 
-> ✏️ **TODO:** 2–3 sentences: what this is (scale model of the junction Fjøsangerveien × Lungegårdskaien / Agnes Mowinckels gate in Bergen, Arduino Uno, sensors, conflict monitor).
+> This is a light intersection model based on a real Norwegian light intersection. It features a total of 8 light groups (Green, Yellow, and Red), which is a total of 24 individually controllable lights connected in parallel. It also features hardwired protection against colliding lights turning on at the same time. 
 
 ## Why I made it
 
-> ✏️ **TODO:** 2–3 sentences: why you built it (school project, why this junction, what you wanted to learn).
+> I made this partly to prepare for my immersion project at school, but also just to learn and have something real to build.
 
 ## How to use it
 
-> ✏️ **TODO:** 2–3 sentences: press a sensor button, the group gets green; emergency button; what happens on a conflict and how to reset.
+> Send a signal to the controller at the light you want to turn green (this will most likely be done by a sensor like a hall sensor or button). The microcontroller will put your light in a queue, and give you green when ready. 
 
 ![3D model of the base](modell/stl/3d_hele.png)
 
