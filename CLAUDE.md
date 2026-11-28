@@ -15,7 +15,7 @@ Arduino-lyskryss bygget av Leander (vg1 elektro). Svar på norsk bokmål, direkt
 
 - `lyskryss/lyskryss.ino`: tilstandsmaskin GRONN → GUL → ALTROD → RODGUL → GRONN. Fasene i `FASER` (bitmaske per fase). Min/maks grønn, felles grønt gjennom skifte for klynger i både gammel og ny fase.
 - `test_skiftregister/test_skiftregister.ino`: tenner én og én lampe.
-- `docs/`: koblingsguide, konfliktvakt, klynger og faser, innkjøpsliste, koblingsnett.html. Hold dem i takt med koden og Notion.
+- `docs/`: koblingsguide, konfliktvakt, klynger og faser, koblingsnett.html. `BOM.csv` i rota er delelista. `modell/bakke.step` er 3D-bakken. Leander vil bare ha det essensielle i repoet.
 - `verktoy/sjekk_faser.py`: sjekker `FASER` mot konfliktlista i koden. Kjører i GitHub Actions sammen med kompilering for Uno.
 
 ## Regler
