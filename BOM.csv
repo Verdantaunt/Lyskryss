@@ -2,7 +2,7 @@ Part,Qty,Spares,Category,Used for,Link,Unit price (NOK)
 Arduino Uno,1,0,Controller,Main controller,Not in cart (may already have),
 74HC595 shift register (DIP-16),3,1,Controller,24 light outputs,https://www.aliexpress.com/item/1005006595599045.html,59.17 (kit)
 DIP-16 IC socket,3,0,Controller,Sockets for the 74HC595s,https://www.aliexpress.com/item/1005012261830023.html,174.26 (kit)
-NPN transistor 2N2222 or BC547,24,6,Lights,One driver per light output,MISSING,
+NPN transistor 2N2222 or BC547,24,6,Lights,One driver per light output,https://www.aliexpress.com/item/1005001786519875.html,11.62 (100 pcs)
 Resistor 1 kΩ,24,6,Lights,Base resistor per transistor,https://www.aliexpress.com/item/32636020144.html,46.52 (kit)
 Resistor 220–330 Ω,24,6,Lights,Current limit per LED,https://www.aliexpress.com/item/32636020144.html,46.52 (same kit)
 LED red 5 mm,8,4,Lights,One per signal group,https://www.aliexpress.com/item/1005006015810729.html,49.34 (kit)
@@ -17,7 +17,7 @@ NE555 timer (DIP-8),1,1,Conflict monitor,Flashing yellow (~1 Hz),https://www.ali
 DIP-14 IC socket,6,1,Conflict monitor,Sockets for logic ICs,https://www.aliexpress.com/item/1005012261830023.html,174.26 (same kit)
 DIP-8 IC socket,1,1,Conflict monitor,Socket for NE555,https://www.aliexpress.com/item/1005012261830023.html,174.26 (same kit)
 Relay 5 V SPDT,2,0,Conflict monitor,Relay 1 latch; relay 2 cuts emitter bus,https://www.aliexpress.com/item/1005011929532418.html,31.19 (kit)
-NPN transistor 2N2222,1,1,Conflict monitor,Relay driver,MISSING,
+NPN transistor 2N2222,1,1,Conflict monitor,Relay driver,https://www.aliexpress.com/item/1005001786519875.html,11.62 (same pack)
 Diode 1N4007,2,2,Conflict monitor,Flyback diode per relay coil,MISSING,
 Diode 1N4148,16,4,Conflict monitor,Diode-OR on yellow transistor bases,MISSING,
 Push button NC (normally closed),1,0,Conflict monitor,Reset,https://www.aliexpress.com/item/1005013105921664.html,35.73 (kit)

@@ -45,7 +45,7 @@ Prices are AliExpress prices in NOK, before shipping. Kit prices are for the who
 | Arduino Uno | 1 | Main controller | Not in cart (may already have) |  |
 | 74HC595 shift register (DIP-16) | 3 | 24 light outputs | [AliExpress](https://www.aliexpress.com/item/1005006595599045.html) | 59.17 (kit) |
 | DIP-16 IC socket | 3 | Sockets for the 74HC595s | [AliExpress](https://www.aliexpress.com/item/1005012261830023.html) | 174.26 (kit) |
-| NPN transistor 2N2222 or BC547 | 24 | One driver per light output | **MISSING** |  |
+| NPN transistor 2N2222 or BC547 | 24 | One driver per light output | [AliExpress](https://www.aliexpress.com/item/1005001786519875.html) | 11.62 (100 pcs) |
 | Resistor 1 kΩ | 24 | Base resistor per transistor | [AliExpress](https://www.aliexpress.com/item/32636020144.html) | 46.52 (kit) |
 | Resistor 220–330 Ω | 24 | Current limit per LED | [AliExpress](https://www.aliexpress.com/item/32636020144.html) | 46.52 (same kit) |
 | LED red 5 mm | 8 | One per signal group | [AliExpress](https://www.aliexpress.com/item/1005006015810729.html) | 49.34 (kit) |
@@ -60,7 +60,7 @@ Prices are AliExpress prices in NOK, before shipping. Kit prices are for the who
 | DIP-14 IC socket | 6 | Sockets for logic ICs | [AliExpress](https://www.aliexpress.com/item/1005012261830023.html) | 174.26 (same kit) |
 | DIP-8 IC socket | 1 | Socket for NE555 | [AliExpress](https://www.aliexpress.com/item/1005012261830023.html) | 174.26 (same kit) |
 | Relay 5 V SPDT | 2 | Relay 1 latch; relay 2 cuts emitter bus | [AliExpress](https://www.aliexpress.com/item/1005011929532418.html) | 31.19 (kit) |
-| NPN transistor 2N2222 | 1 | Relay driver | **MISSING** |  |
+| NPN transistor 2N2222 | 1 | Relay driver | [AliExpress](https://www.aliexpress.com/item/1005001786519875.html) | 11.62 (same pack) |
 | Diode 1N4007 | 2 | Flyback diode per relay coil | **MISSING** |  |
 | Diode 1N4148 | 16 | Diode-OR on yellow transistor bases | **MISSING** |  |
 | Push button NC (normally closed) | 1 | Reset | [AliExpress](https://www.aliexpress.com/item/1005013105921664.html) | 35.73 (kit) |
