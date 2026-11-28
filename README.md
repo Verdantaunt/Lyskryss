@@ -32,6 +32,7 @@ Full diagram: `docs/koblingsnett.html`. Wiring guide, phases and conflict monito
 
 - `lyskryss/lyskryss.ino` – firmware (Arduino Uno)
 - `test_skiftregister/` – test for the 24 lights
+- [`modell/trafikklys_V02.f3d`](modell/trafikklys_V02.f3d) – my 3D model (Fusion 360)
 - `verktoy/sjekk_faser.py` – checks that no phase has two conflicting greens
 - `BOM.csv` – parts list
 
