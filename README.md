@@ -20,11 +20,11 @@ Send a signal to the controller at the light you want to turn green (this will m
 
 *The wiring diagrams below were generated with AI (Claude).*
 
-![Junction layout](docs/bilder/plata.png)
+![Junction layout](docs/images/junction.png)
 
-![Main board](docs/bilder/hovedkort.png)
+![Main board](docs/images/main-board.png)
 
-![Conflict monitor](docs/bilder/konfliktvakt-kort.png)
+![Conflict monitor](docs/images/conflict-monitor.png)
 
 Full diagram: `docs/koblingsnett.html`. Wiring guide, phases and conflict monitor notes are in `docs/` (Norwegian).
 
