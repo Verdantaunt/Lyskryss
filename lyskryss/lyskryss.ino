@@ -6,13 +6,14 @@ const byte DATA = 8, KLOKKE = 9, LATCH = 10;
 const byte KLYNGER = 8;
 const byte SENSOR[KLYNGER] = {2, 3, 4, 5, 6, 7, A0, A1};
 
-// ===== UTRYKNINGSSIGNAL (helt uavhengig av krysset) =====
-// Knapp = utrykningskjøretøy kjører ut. Rødt lys blinker en stund, så slukker det.
-const byte UTRYKNING_KNAPP = A2;   // knapp til jord, INPUT_PULLUP
-const byte UTRYKNING_LYS = 12;     // rød LED via 220 Ω (eller transistor)
-const unsigned long UTRYKNING_TID = 60000, BLINK_TID = 500;
-bool utrykning = false;
-unsigned long utrykningStart = 0;
+// ===== FEILSIGNAL FRA KONFLIKTVAKTA =====
+// 74HC14 pinne 6 på vakt-kortet. Høy = vakta har slått til (gult blink).
+// Arduinoen LESER bare. Den styrer aldri vakta.
+// Uten vakt koblet til flyter pinnen og kan gi tull: sett 10 kΩ fra A3 til GND.
+const byte FEIL = A3;
+bool feil = false;
+
+// Utrykningslampa er et eget 555-kort (docs/utrykning.md), ikke koblet hit.
 
 // ===== KLYNGER (Fjøsangerveien × Lungegårdskaien) =====
 //  1: nord, rett fram                    5: øst, høyre mot nord
@@ -131,15 +132,12 @@ int velgNeste() {
   return best;
 }
 
-// Trykk (eller hold) starter/forlenger blinkingen. Bryr seg ikke om resten av krysset.
-void oppdaterUtrykning() {
-  if (digitalRead(UTRYKNING_KNAPP) == LOW) {
-    utrykning = true;
-    utrykningStart = millis();
-  }
-  if (utrykning && millis() - utrykningStart >= UTRYKNING_TID) utrykning = false;
-  bool pa = utrykning && (millis() / BLINK_TID) % 2 == 0;
-  digitalWrite(UTRYKNING_LYS, pa);
+// Sier fra i Serial Monitor når vakta slår til eller blir resatt.
+void lesFeil() {
+  bool na = digitalRead(FEIL) == HIGH;
+  if (na == feil) return;
+  feil = na;
+  Serial.println(feil ? "FEIL: konfliktvakta har slatt til!" : "Konfliktvakta er resatt");
 }
 
 void setup() {
@@ -147,14 +145,13 @@ void setup() {
   pinMode(KLOKKE, OUTPUT);
   pinMode(LATCH, OUTPUT);
   for (byte k = 0; k < KLYNGER; k++) pinMode(SENSOR[k], INPUT_PULLUP);
-  pinMode(UTRYKNING_KNAPP, INPUT_PULLUP);
-  pinMode(UTRYKNING_LYS, OUTPUT);
+  pinMode(FEIL, INPUT);   // vakta driver pinnen selv, ingen pull-up
   Serial.begin(9600);
   bytt(ALTROD);
 }
 
 void loop() {
-  oppdaterUtrykning();
+  lesFeil();
   lesSensorer();
   unsigned long dt = millis() - tStart;
 

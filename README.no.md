@@ -22,7 +22,8 @@ Behovsstyrt lyskryss med Arduino Uno. Modell av **Fjøsangerveien × Lungegårds
 | Sensorer | 8 trykknapper i Tinkercad (D2–D7, A0, A1) |
 | Faser | 6, sjekket mot 14 konfliktpar |
 | Sikkerhet | Konfliktvakt i hardware: gult blink og låst ved to konflikterende grønne |
-| Ekstra | Utrykningssignal som blinker 60 s (D12 / A2) |
+| Lamper | Felles anode: +5 V felles, transistoren trekker katoden ned |
+| Ekstra | Utrykningslampe på eget 555-kort, blinker ca. 11 s etter knappetrykk (ingen Arduino) |
 
 ## Slik henger det sammen
 
@@ -34,6 +35,8 @@ flowchart LR
     R -->|"8 grønne"| V["Konfliktvakt"]
     V -->|"feil: kutt rødt/grønt"| T
     V -->|"feil: gult blink"| T
+    V -.->|"FEIL, bare lese (A3)"| A
+    K["Utrykningsknapp"] --> U["Utrykningskort, 2× 555"] --> UL["Utrykningslampe"]
 ```
 
 ## Kjør det i Tinkercad
@@ -53,6 +56,7 @@ Start med `test_skiftregister/test_skiftregister.ino` for å sjekke at alle 24 l
 | [`docs/klynger-og-faser.md`](docs/klynger-og-faser.md) | Klyngene, konfliktmatrisen, fasene og hvordan neste fase velges |
 | [`docs/koblingsguide.md`](docs/koblingsguide.md) | Hver ledning, i rekkefølgen du bør koble dem |
 | [`docs/konfliktvakt.md`](docs/konfliktvakt.md) | Sikkerhetskretsen: porter, filter, releer og 555 |
+| [`docs/utrykning.md`](docs/utrykning.md) | Utrykningskortet: to 555 som blinker lampa i ca. 11 s |
 | [`docs/koblingsnett.html`](docs/koblingsnett.html) | Fullt koblingsnett (last ned og åpne i nettleseren) |
 | [`modell/trafikklys_V02.f3d`](modell/trafikklys_V02.f3d) | 3D-modellen min (Fusion 360) |
 | [`modell/trafikklys.step`](modell/trafikklys.step) | STEP-eksport av 3D-modellen |
@@ -90,9 +94,8 @@ Fasene: **0:** 1+3+4 · **1:** 1+2+5 · **2:** 3+5+6 · **3:** 7+8 · **4:** 3+4
 | D9 | Klokke → pinne 11 på alle tre |
 | D10 | Latch → pinne 12 på alle tre |
 | D2–D7, A0, A1 | Sensor klynge 1–8 (knapp til jord, `INPUT_PULLUP`) |
-| D12 | Utrykningssignal, rød LED (blinker 60 s) |
-| A2 | Utrykningsknapp (knapp til jord, `INPUT_PULLUP`) |
-| D11, D13, A3–A5 | Ledig (fotgjengere, lese feilsignal fra konfliktvakta) |
+| A3 | FEIL fra konfliktvakta (74HC14 pinne 6, høy = feil). Bare lese |
+| D11–D13, A2, A4, A5 | Ledig (fotgjengere) |
 | D0, D1 | Ikke bruk (Serial Monitor) |
 
 Klynge k (fra 0): rød = bit 3k, gul = 3k+1, grønn = 3k+2. Hele tabellen over alle 24 utganger står i [koblingsguiden](docs/koblingsguide.md#alle-24-utgangene).
@@ -122,7 +125,6 @@ Vil du sjekke fasene lokalt: `python3 verktoy/sjekk_faser.py`
 
 ## Åpne spørsmål
 
-- Lampene: felles anode (som nå) eller felles katode?
 - Utrykningssignal: én lampe, eller to som blinker annenhver gang?
 - Sensor fysisk: Hall-sensor (A3144 + magnet under bilene) eller knapp?
 - Ekte tider for gul, alt rødt og rød+gul kan måles på krysset fra Bybanen.

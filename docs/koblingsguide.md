@@ -83,6 +83,7 @@ flowchart LR
     E["Emitter"] --> J["Jord eller emitterbuss"]
 ```
 
+- **Felles anode (bestemt):** alle lampene i en mast deler én +5 V-ledning, og transistoren trekker katoden til hver lampe ned. Derfor 4 ledere per mast: +5 V, R, Gu, Gr. På det ferdige kortet sitter 220 Ω mellom kollektoren og pluggen i stedet for på anodesiden. Samme strøm, bare flyttet.
 - **Røde og grønne:** emitteren går til **emitterbussen**, en egen skinne. I steg 1–5 kobler du bussen rett til jord. I steg 7 går den til jord via rele 2.
 - **Gule:** emitteren rett til jord. Mellom 595-utgangen og basemotstanden sitter en **1N4148** (stripe mot motstanden), så 555-en kan mate samme punkt senere.
 - Flere lamper i samme klynge: parallellkoble LED + 220 Ω mellom 5 V og samme kollektor.
@@ -140,18 +141,11 @@ flowchart LR
 
 ### Utrykningssignal
 
-Helt uavhengig av krysset og konfliktvakta. Trykk = blinker 60 s, så slukker det av seg selv.
-
-| Fra | Til |
-| --- | --- |
-| Arduino D12 | 220 Ω → rød LED anode, katode til jord |
-| Arduino A2 | Knapp, andre ben til jord |
-
-**Test:** trykk knappen, LED-en skal blinke ca. én gang i sekundet i 60 s.
+Ikke på Arduinoen lenger. Utrykningslampa har sitt eget lille kort med to NE555, helt uavhengig av krysset og konfliktvakta: trykk = blinker ca. 11 s, så slukker det av seg selv. Byggeoppskrift i [utrykning.md](utrykning.md).
 
 ## 5. Konfliktvakta
 
-Se [konfliktvakt.md](konfliktvakt.md) for hvordan den virker og full pinnekobling.
+Se [konfliktvakt.md](konfliktvakt.md) for hvordan den virker og full pinnekobling. Feilsignalet (74HC14 pinne 6) går til Arduino **A3**.
 
 ## 6. Sjekk før strøm på
 
