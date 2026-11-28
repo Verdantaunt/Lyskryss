@@ -22,6 +22,19 @@ Bakken er laget rett fra OpenStreetMap-dataene for Fjøsangerveien × Lungegård
 * Hull: 8 mastehull (L1–L8, 6,5 mm) og 8 sensorhull (S1–S8, 7 mm). Ledningene går rett ned gjennom hullene og under plata.
 * Hver flis har et M3-hull 8 mm inn fra hvert hjørne, med forsenkning til senkskrue. Benene står under hjørnene og holder flisene sammen: der fire fliser møtes, tar ett ben alle fire.
 
+## Til Fusion 360
+
+| Fil | Hva |
+|---|---|
+| `stl/bakke_hel.step` | hele bakken som én solid, uten skjøter og skruehull. Bruk denne som base å designe videre på |
+| `stl/flis_A1.step` … `flis_B2.step` | flisene som solider, med skruehull |
+| `stl/ben.step` | benet |
+| `stl/bakke_skisse.dxf` | 2D-tegning i mm med lag: KANT, FLISER, VEG, OPPMERKING, MAST, SENSOR, SKRUER, TEKST |
+
+* **STEP:** gå til File → Open → Open from my computer, eller Insert → Insert Mesh/CAD. Du får en ekte solid som du kan kutte, ekstrudere og bore i. Origo er sørvest-hjørnet, X peker mot øst, Y mot nord, og alt er i mm.
+* **DXF:** gå til Insert → Insert DXF og velg et plan. Du får alle omriss og hull som en skisse som du kan ekstrudere fra eller tegne oppå.
+* Vegkantene er mange korte rette linjer, ikke buer, siden de kommer fra kartdata. Fusion takler det fint, men det kan gå litt tregt.
+
 ## Printing
 
 * **Fliser:** legg dem flatt med fortauet opp. Det trengs ingen support. 0,2 mm lagtykkelse og 15 % infill holder fint.
@@ -35,6 +48,7 @@ pip install shapely manifold3d numpy matplotlib
 python3 lag_bakke.py --help
 python3 lag_bakke.py --skala 300 --mast 8 --sensor 10 --benhoyde 60
 python3 lag_bakke.py --utrykning        # tar med hull til utrykningslampa
+python3 lag_bakke.py --fusion           # lager også STEP + DXF (pip install cadquery ezdxf)
 ```
 
 Skriptet deler opp i så mange fliser som trengs (`--flis 240` er største side) og sier fra hvis et hull havner nær en skjøt.

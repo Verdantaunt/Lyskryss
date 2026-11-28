@@ -38,6 +38,7 @@ ap.add_argument('--sensor', type=float, default=7.0, help='hull til sensor, diam
 ap.add_argument('--utrykning', action='store_true', help='ta med hull til utrykningslampa (sør-armen)')
 ap.add_argument('--benhoyde', type=float, default=50, help='høyde under plata (plass til elektronikk), mm')
 ap.add_argument('--skrue', type=float, default=3.4, help='skruehull for ben (M3 = 3.4)')
+ap.add_argument('--fusion', action='store_true', help='lag også STEP (solid) og DXF (2D-skisse) til Fusion 360. Krever cadquery og ezdxf')
 ap.add_argument('--ut', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stl'), help='mappe for filene')
 A = ap.parse_args()
 
@@ -320,6 +321,91 @@ for i in range(NX + 1):
         y = j * TH + (2 * SKRUE_INN if j == 0 else -2 * SKRUE_INN if j == NY else 0)
         BEN.append((x, y))
 print(f'ben.stl: print {len(BEN)} stk, {A.benhoyde:.0f} mm høye')
+
+# ------------------------------------------------------------------ Fusion 360: STEP + DXF
+if A.fusion:
+    import cadquery as cq, ezdxf
+
+    def polys(g):
+        return [g] if g.geom_type == 'Polygon' else [p for p in getattr(g, 'geoms', []) if p.geom_type == 'Polygon']
+
+    def solid(geom, z0, h):
+        """shapely-flate -> liste med cadquery-solider, ekstrudert h mm fra z0"""
+        out = []
+        for p in polys(geom.simplify(0.05)):
+            if p.area < 0.05:
+                continue
+            ytre = cq.Wire.makePolygon([cq.Vector(x, y, z0) for x, y in p.exterior.coords[:-1]], close=True)
+            indre = [cq.Wire.makePolygon([cq.Vector(x, y, z0) for x, y in r.coords[:-1]], close=True) for r in p.interiors]
+            out.append(cq.Solid.extrudeLinear(cq.Face.makeFromWires(ytre, indre), cq.Vector(0, 0, h)))
+        return out
+
+    def step_kropp(omr, skrue_pkt):
+        deler = solid(omr, 0, T - G) + solid(omr.difference(rill_mm), T - G, G) + solid(omr.difference(veg_mm), T, R)
+        kropp = deler[0].fuse(*deler[1:]).clean()
+        kutt = []
+        for t, n, x, y, r in hull_mm:
+            if omr.buffer(r).contains(Point(x, y)):
+                kutt.append(cq.Solid.makeCylinder(r, T + R + 2, cq.Vector(x, y, -1)))
+        for x, y in skrue_pkt:
+            top = T if veg_mm.contains(Point(x, y)) else T + R
+            kutt.append(cq.Solid.makeCylinder(A.skrue / 2, top + 2, cq.Vector(x, y, -1)))
+            kutt.append(cq.Solid.makeCone(A.skrue / 2, A.skrue / 2 + 1.8, 1.8, cq.Vector(x, y, top - 1.8)))
+            kutt.append(cq.Solid.makeCylinder(A.skrue / 2 + 1.8, 1, cq.Vector(x, y, top - 0.001)))
+        if kutt:
+            kropp = kropp.cut(*kutt).clean()
+        return kropp
+
+    # hele bakken som én solid (uten skjøter), og hver flis for seg
+    hel = step_kropp(box(0, 0, W, H), [])
+    cq.exporters.export(cq.Workplane().add(hel), os.path.join(A.ut, 'bakke_hel.step'))
+    print('bakke_hel.step skrevet')
+    for i in range(NX):
+        for j in range(NY):
+            flis = box(i * TW, j * TH, (i + 1) * TW, (j + 1) * TH)
+            k = step_kropp(flis, [s_ for s_ in skruer if flis.contains(Point(s_))]).translate(cq.Vector(-i * TW, -j * TH, 0))
+            navn = f'flis_{NAVN_R[NY - 1 - j]}{i + 1}.step'
+            cq.exporters.export(cq.Workplane().add(k), os.path.join(A.ut, navn))
+            print(navn, 'skrevet')
+
+
+    # benet som STEP også
+    bs = (cq.Workplane().box(FOT, FOT, 3, centered=(True, True, False))
+          .union(cq.Workplane().box(P_S - 2, ARM, sh, centered=(True, True, False)).translate((0, 0, 3)))
+          .union(cq.Workplane().box(ARM, P_S - 2, sh, centered=(True, True, False)).translate((0, 0, 3)))
+          .union(cq.Workplane().box(P_S, P_S, 4, centered=(True, True, False)).translate((0, 0, A.benhoyde - 4)))
+          .faces('>Z').workplane().pushPoints([(dx, dy) for dx in (-SKRUE_INN, SKRUE_INN) for dy in (-SKRUE_INN, SKRUE_INN)])
+          .hole(A.skrue, 10))
+    cq.exporters.export(bs, os.path.join(A.ut, 'ben.step'))
+    print('ben.step skrevet')
+
+    # DXF: 2D-tegning i mm med lag, til å legge inn som skisse
+    doc = ezdxf.new('R2010', setup=True)
+    doc.units = ezdxf.units.MM
+    msp = doc.modelspace()
+    for navn, farge in [('KANT', 7), ('FLISER', 1), ('VEG', 8), ('OPPMERKING', 2), ('MAST', 30), ('SENSOR', 5), ('SKRUER', 3), ('TEKST', 7)]:
+        doc.layers.add(navn, color=farge)
+
+    def dxf_poly(g, lag):
+        for p in polys(g):
+            for ring in [p.exterior, *p.interiors]:
+                msp.add_lwpolyline(list(ring.coords), close=True, dxfattribs={'layer': lag})
+
+    msp.add_lwpolyline([(0, 0), (W, 0), (W, H), (0, H)], close=True, dxfattribs={'layer': 'KANT'})
+    for i in range(1, NX):
+        msp.add_line((i * TW, 0), (i * TW, H), dxfattribs={'layer': 'FLISER'})
+    for j in range(1, NY):
+        msp.add_line((0, j * TH), (W, j * TH), dxfattribs={'layer': 'FLISER'})
+    dxf_poly(veg_mm.intersection(box(0, 0, W, H)).simplify(0.05), 'VEG')
+    dxf_poly(rill_mm.intersection(box(0, 0, W, H)).simplify(0.05), 'OPPMERKING')
+    for t, n, x, y, r in hull_mm:
+        lag = 'MAST' if t == 'mast' else 'SENSOR'
+        msp.add_circle((x, y), r, dxfattribs={'layer': lag})
+        msp.add_text(n, height=3, dxfattribs={'layer': 'TEKST'}).set_placement((x + r + 1, y + r))
+    for x, y in skruer:
+        msp.add_circle((x, y), A.skrue / 2, dxfattribs={'layer': 'SKRUER'})
+    doc.saveas(os.path.join(A.ut, 'bakke_skisse.dxf'))
+    print('bakke_skisse.dxf skrevet')
 
 # ------------------------------------------------------------------ oversikt.png
 import matplotlib
