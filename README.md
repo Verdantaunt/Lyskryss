@@ -38,7 +38,7 @@ Full diagram: `docs/koblingsnett.html`. Wiring guide, phases and conflict monito
 
 ## BOM
 
-Prices are AliExpress prices in NOK, before shipping. Kit prices are for the whole kit.
+Prices are AliExpress prices in NOK, before shipping. Kit prices are for the whole kit. **MISSING** = not ordered yet.
 
 | Part | Qty | Used for | Link | Price (NOK) |
 | --- | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ Prices are AliExpress prices in NOK, before shipping. Kit prices are for the who
 | DIP-8 IC socket | 1 | Socket for NE555 | [AliExpress](https://www.aliexpress.com/item/1005012261830023.html) | 174.26 (same kit) |
 | Relay 5 V SPDT | 2 | Relay 1 latch; relay 2 cuts emitter bus | [AliExpress](https://www.aliexpress.com/item/1005011929532418.html) | 31.19 (kit) |
 | NPN transistor 2N2222 | 1 | Relay driver | [AliExpress](https://www.aliexpress.com/item/1005001786519875.html) | 11.62 (same pack) |
-| Diode 1N4007 | 2 | Flyback diode per relay coil | [AliExpress](https://www.aliexpress.com/item/1005009089671367.html) | 12.30 |
+| Diode 1N4007 | 2 | Flyback diode per relay coil | **MISSING** |  |
 | Diode 1N4148 | 16 | Diode-OR on yellow transistor bases | [AliExpress](https://www.aliexpress.com/item/1005011766943016.html) | 19.67 |
 | Push button NC (normally closed) | 1 | Reset | [AliExpress](https://www.aliexpress.com/item/1005013105921664.html) | 35.73 (kit) |
 | Resistor 100 kΩ | 1 | RC filter (~0.2 s) | [AliExpress](https://www.aliexpress.com/item/32636020144.html) | 46.52 (same kit) |
