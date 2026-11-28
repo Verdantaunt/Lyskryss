@@ -38,9 +38,16 @@ ap.add_argument('--sensor', type=float, default=7.0, help='hull til sensor, diam
 ap.add_argument('--utrykning', action='store_true', help='ta med hull til utrykningslampa (sør-armen)')
 ap.add_argument('--benhoyde', type=float, default=50, help='høyde under plata (plass til elektronikk), mm')
 ap.add_argument('--skrue', type=float, default=3.4, help='skruehull for ben (M3 = 3.4)')
+ap.add_argument('--portal-l4', type=float, default=0, help='L4 henger i en portal: lengde på øverste bjelke mellom hjørneklossene, mm (0 = vanlig mast)')
+ap.add_argument('--portal-kloss', type=float, default=15, help='bredde på hjørneklossene i portalen, mm (bena står midt under dem)')
+ap.add_argument('--portal-ben', type=float, default=14, help='portalbenets tverrmål (kvadratisk), mm. Hullet blir 0,4 mm større')
+ap.add_argument('--bare-fusion', action='store_true', help='lag bare STEP + DXF (ingen fliser, ben eller STL). Nyttig i stor målestokk')
 ap.add_argument('--fusion', action='store_true', help='lag også STEP (solid) og DXF (2D-skisse) til Fusion 360. Krever cadquery og ezdxf')
 ap.add_argument('--ut', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stl'), help='mappe for filene')
 A = ap.parse_args()
+if A.bare_fusion:
+    A.fusion = True
+    A.flis = 1e9          # ingen oppdeling: hele bakken er én flate
 
 # ------------------------------------------------------------------ OSM-geometri (fra gen.py)
 # meter, x mot øst, y mot nord. (antall felt, polylinje i kjøreretning)
@@ -200,6 +207,25 @@ HULL += [('sensor', f'S{k}', xy, A.sensor / 2 / K) for k, xy in sorted(SENSORER.
 if A.utrykning:
     HULL.append(('mast', 'U', UTRYKNING, A.mast / 2 / K))
 
+# L4-portal: to kvadratiske hull til bena, på tvers av Fjøsangerveien nordgående ved stopplinja.
+# Portalen flyttes langs vegen til begge bena står på fortau/terreng, ikke i vegbanen.
+PORTAL = None          # (senter x, y i meter, vinkel på bjelken i grader, [ben (x, y)], halv sidelengde hull i m)
+if A.portal_l4 > 0:
+    HULL = [h for h in HULL if h[1] != 'L4']
+    halv = (A.portal_l4 / 2 + A.portal_kloss / 2) / K
+    hs = (A.portal_ben + 0.4) / 2 / K
+    n, p = OSM['nb_app']
+    for back in [b * 0.5 for b in range(0, 40)] + [-b * 0.5 for b in range(1, 10)]:
+        (cx, cy), (ux, uy) = at(p, (45, -29), back=-0.5 + back)
+        ben = [(cx + uy * halv * sg, cy - ux * halv * sg) for sg in (1, -1)]
+        fot = [affinity.rotate(box(bx - hs, by - hs, bx + hs, by + hs), math.degrees(math.atan2(-ux, uy)), origin=(bx, by)) for bx, by in ben]
+        if all(not VEG.buffer(0.3).intersects(f) for f in fot):
+            PORTAL = ((cx, cy), math.degrees(math.atan2(-ux, uy)), ben, hs, fot, back)
+            break
+    if PORTAL is None:
+        raise SystemExit('Fant ingen plass der begge portalbena står utenfor vegen')
+    print(f'L4-portal: {back:.1f} m før stopplinja, bena {2 * halv:.1f} m ({2 * halv * K:.0f} mm) fra hverandre')
+
 
 # ------------------------------------------------------------------ til mm og fliser
 def to_mm(g):
@@ -220,7 +246,10 @@ for i in range(NX):
         for cx in (i * TW + SKRUE_INN, (i + 1) * TW - SKRUE_INN):
             for cy in (j * TH + SKRUE_INN, (j + 1) * TH - SKRUE_INN):
                 skruer.append((cx, cy))
-alle_hull = unary_union([Point(x, y).buffer(r, 48) for _, _, x, y, r in hull_mm])
+portal_mm = [to_mm(f) for f in PORTAL[4]] if PORTAL else []
+if A.bare_fusion:
+    skruer = []
+alle_hull = unary_union([Point(x, y).buffer(r, 48) for _, _, x, y, r in hull_mm] + portal_mm)
 
 # advarsel hvis et hull havner på en skjøt
 for t, n, x, y, r in hull_mm:
@@ -278,7 +307,7 @@ os.makedirs(A.ut, exist_ok=True)
 T, R, G = A.plate, A.fortau, min(A.rille, A.plate - 1)
 NAVN_R = 'ABCDEFGH'
 filer = []
-for i in range(NX):
+for i in ([] if A.bare_fusion else range(NX)):
     for j in range(NY):
         flis = box(i * TW, j * TH, (i + 1) * TW, (j + 1) * TH)
         lag = [
@@ -312,7 +341,8 @@ ben = pute + fot + kryss
 for dx in (-SKRUE_INN, SKRUE_INN):
     for dy in (-SKRUE_INN, SKRUE_INN):
         ben = ben - m3.Manifold.cylinder(10, A.skrue / 2, A.skrue / 2, 32, True).translate((dx, dy, A.benhoyde - 2))
-skriv_stl(ben, os.path.join(A.ut, 'ben.stl'))
+if not A.bare_fusion:
+    skriv_stl(ben, os.path.join(A.ut, 'ben.stl'))
 # hvor benene står: på hvert flishjørne-punkt, flyttet inn under plata langs ytterkanten
 BEN = []
 for i in range(NX + 1):
@@ -320,7 +350,8 @@ for i in range(NX + 1):
         x = i * TW + (2 * SKRUE_INN if i == 0 else -2 * SKRUE_INN if i == NX else 0)
         y = j * TH + (2 * SKRUE_INN if j == 0 else -2 * SKRUE_INN if j == NY else 0)
         BEN.append((x, y))
-print(f'ben.stl: print {len(BEN)} stk, {A.benhoyde:.0f} mm høye')
+if not A.bare_fusion:
+    print(f'ben.stl: print {len(BEN)} stk, {A.benhoyde:.0f} mm høye')
 
 # ------------------------------------------------------------------ Fusion 360: STEP + DXF
 if A.fusion:
@@ -352,6 +383,9 @@ if A.fusion:
             kutt.append(cq.Solid.makeCylinder(A.skrue / 2, top + 2, cq.Vector(x, y, -1)))
             kutt.append(cq.Solid.makeCone(A.skrue / 2, A.skrue / 2 + 1.8, 1.8, cq.Vector(x, y, top - 1.8)))
             kutt.append(cq.Solid.makeCylinder(A.skrue / 2 + 1.8, 1, cq.Vector(x, y, top - 0.001)))
+        for f in portal_mm:
+            if omr.intersects(f):
+                kutt += solid(f, -1, T + R + 2)
         if kutt:
             kropp = kropp.cut(*kutt).clean()
         return kropp
@@ -360,7 +394,12 @@ if A.fusion:
     hel = step_kropp(box(0, 0, W, H), [])
     cq.exporters.export(cq.Workplane().add(hel), os.path.join(A.ut, 'bakke_hel.step'))
     print('bakke_hel.step skrevet')
-    for i in range(NX):
+    if PORTAL:
+        pcx, pcy = to_mm(Point(PORTAL[0])).coords[0]
+        hp = hel.translate(cq.Vector(-pcx, -pcy, 0)).rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), -PORTAL[1])
+        cq.exporters.export(cq.Workplane().add(hp), os.path.join(A.ut, 'bakke_hel_portal_origo.step'))
+        print('bakke_hel_portal_origo.step skrevet (origo midt i L4-portalen, bjelken langs X)')
+    for i in ([] if A.bare_fusion else range(NX)):
         for j in range(NY):
             flis = box(i * TW, j * TH, (i + 1) * TW, (j + 1) * TH)
             k = step_kropp(flis, [s_ for s_ in skruer if flis.contains(Point(s_))]).translate(cq.Vector(-i * TW, -j * TH, 0))
@@ -370,42 +409,64 @@ if A.fusion:
 
 
     # benet som STEP også
-    bs = (cq.Workplane().box(FOT, FOT, 3, centered=(True, True, False))
+    bs = None if A.bare_fusion else (cq.Workplane().box(FOT, FOT, 3, centered=(True, True, False))
           .union(cq.Workplane().box(P_S - 2, ARM, sh, centered=(True, True, False)).translate((0, 0, 3)))
           .union(cq.Workplane().box(ARM, P_S - 2, sh, centered=(True, True, False)).translate((0, 0, 3)))
           .union(cq.Workplane().box(P_S, P_S, 4, centered=(True, True, False)).translate((0, 0, A.benhoyde - 4)))
           .faces('>Z').workplane().pushPoints([(dx, dy) for dx in (-SKRUE_INN, SKRUE_INN) for dy in (-SKRUE_INN, SKRUE_INN)])
           .hole(A.skrue, 10))
-    cq.exporters.export(bs, os.path.join(A.ut, 'ben.step'))
-    print('ben.step skrevet')
+    if bs is not None:
+        cq.exporters.export(bs, os.path.join(A.ut, 'ben.step'))
+        print('ben.step skrevet')
 
-    # DXF: 2D-tegning i mm med lag, til å legge inn som skisse
-    doc = ezdxf.new('R2010', setup=True)
-    doc.units = ezdxf.units.MM
-    msp = doc.modelspace()
-    for navn, farge in [('KANT', 7), ('FLISER', 1), ('VEG', 8), ('OPPMERKING', 2), ('MAST', 30), ('SENSOR', 5), ('SKRUER', 3), ('TEKST', 7)]:
-        doc.layers.add(navn, color=farge)
+    # DXF: 2D-tegning i mm med lag, til å legge inn som skisse.
+    # bakke_skisse.dxf har origo i sørvest-hjørnet. bakke_skisse_portal_origo.dxf har origo midt
+    # i L4-portalen og bjelken langs X-aksen, så den legger seg rett under portalen i Fusion.
+    def lag_dxf(fn, tf):
+        doc = ezdxf.new('R2010', setup=True)
+        doc.units = ezdxf.units.MM
+        msp = doc.modelspace()
+        for navn, farge in [('KANT', 7), ('FLISER', 1), ('VEG', 8), ('OPPMERKING', 2), ('MAST', 30), ('SENSOR', 5),
+                            ('SKRUER', 3), ('PORTAL_L4', 6), ('TEKST', 7)]:
+            doc.layers.add(navn, color=farge)
 
-    def dxf_poly(g, lag):
-        for p in polys(g):
-            for ring in [p.exterior, *p.interiors]:
-                msp.add_lwpolyline(list(ring.coords), close=True, dxfattribs={'layer': lag})
+        def pl(g, lag):
+            for p in polys(tf(g)):
+                for ring in [p.exterior, *p.interiors]:
+                    msp.add_lwpolyline(list(ring.coords), close=True, dxfattribs={'layer': lag})
 
-    msp.add_lwpolyline([(0, 0), (W, 0), (W, H), (0, H)], close=True, dxfattribs={'layer': 'KANT'})
-    for i in range(1, NX):
-        msp.add_line((i * TW, 0), (i * TW, H), dxfattribs={'layer': 'FLISER'})
-    for j in range(1, NY):
-        msp.add_line((0, j * TH), (W, j * TH), dxfattribs={'layer': 'FLISER'})
-    dxf_poly(veg_mm.intersection(box(0, 0, W, H)).simplify(0.05), 'VEG')
-    dxf_poly(rill_mm.intersection(box(0, 0, W, H)).simplify(0.05), 'OPPMERKING')
-    for t, n, x, y, r in hull_mm:
-        lag = 'MAST' if t == 'mast' else 'SENSOR'
-        msp.add_circle((x, y), r, dxfattribs={'layer': lag})
-        msp.add_text(n, height=3, dxfattribs={'layer': 'TEKST'}).set_placement((x + r + 1, y + r))
-    for x, y in skruer:
-        msp.add_circle((x, y), A.skrue / 2, dxfattribs={'layer': 'SKRUER'})
-    doc.saveas(os.path.join(A.ut, 'bakke_skisse.dxf'))
-    print('bakke_skisse.dxf skrevet')
+        def pt(x, y):
+            return tf(Point(x, y)).coords[0]
+
+        pl(box(0, 0, W, H), 'KANT')
+        for i in range(1, NX):
+            msp.add_line(*tf(LineString([(i * TW, 0), (i * TW, H)])).coords, dxfattribs={'layer': 'FLISER'})
+        for j in range(1, NY):
+            msp.add_line(*tf(LineString([(0, j * TH), (W, j * TH)])).coords, dxfattribs={'layer': 'FLISER'})
+        pl(veg_mm.intersection(box(0, 0, W, H)).simplify(0.05), 'VEG')
+        pl(rill_mm.intersection(box(0, 0, W, H)).simplify(0.05), 'OPPMERKING')
+        for t, n, x, y, r in hull_mm:
+            cx, cy = pt(x, y)
+            msp.add_circle((cx, cy), r, dxfattribs={'layer': 'MAST' if t == 'mast' else 'SENSOR'})
+            msp.add_text(n, height=3, dxfattribs={'layer': 'TEKST'}).set_placement((cx + r + 1, cy + r))
+        for x, y in skruer:
+            msp.add_circle(pt(x, y), A.skrue / 2, dxfattribs={'layer': 'SKRUER'})
+        if PORTAL:
+            for f in portal_mm:
+                pl(f, 'PORTAL_L4')
+            b0, b1 = [to_mm(Point(b)).coords[0] for b in PORTAL[2]]
+            msp.add_line(pt(*b0), pt(*b1), dxfattribs={'layer': 'PORTAL_L4'})
+            cx, cy = pt(*to_mm(Point(PORTAL[0])).coords[0])
+            msp.add_circle((cx, cy), 1, dxfattribs={'layer': 'PORTAL_L4'})
+            msp.add_text('L4-portal', height=3, dxfattribs={'layer': 'TEKST'}).set_placement((cx + 2, cy + 2))
+        doc.saveas(os.path.join(A.ut, fn))
+        print(fn, 'skrevet')
+
+    lag_dxf('bakke_skisse.dxf', lambda g: g)
+    if PORTAL:
+        pcx, pcy = to_mm(Point(PORTAL[0])).coords[0]
+        lag_dxf('bakke_skisse_portal_origo.dxf',
+                lambda g: affinity.rotate(affinity.translate(g, -pcx, -pcy), -PORTAL[1], origin=(0, 0)))
 
 # ------------------------------------------------------------------ oversikt.png
 import matplotlib
@@ -434,6 +495,12 @@ for x, y in skruer:
 for t, n, x, y, r in hull_mm:
     ax.add_patch(Circle((x, y), r, fc='#e0a200' if t == 'mast' else '#2a7fd4', ec='black', lw=.8))
     ax.text(x + r + 1.2, y + r + 0.5, n, fontsize=8, weight='bold')
+if PORTAL:
+    for f in portal_mm:
+        ax.add_patch(MP(np.array(f.exterior.coords), closed=True, fc='#b04fc0', ec='black', lw=.8))
+    (x0_, y0_), (x1_, y1_) = [to_mm(Point(b)).coords[0] for b in PORTAL[2]]
+    ax.plot([x0_, x1_], [y0_, y1_], color='#b04fc0', lw=2.5, alpha=.6)
+    ax.text((x0_ + x1_) / 2 + 3, (y0_ + y1_) / 2 + 4, 'L4-portal', fontsize=8, weight='bold', color='#7a2a88')
 for i in range(1, NX):
     ax.plot([i * TW] * 2, [0, H], color='#c0392b', lw=1.5)
 for j in range(1, NY):

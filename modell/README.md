@@ -35,6 +35,19 @@ Bakken er laget rett fra OpenStreetMap-dataene for Fjøsangerveien × Lungegård
 * **DXF:** gå til Insert → Insert DXF og velg et plan. Du får alle omriss og hull som en skisse som du kan ekstrudere fra eller tegne oppå.
 * Vegkantene er mange korte rette linjer, ikke buer, siden de kommer fra kartdata. Fusion takler det fint, men det kan gå litt tregt.
 
+## 1:60 med L4-portal (mappa `1-60/`)
+
+Signalportalen til L4 har en 200 mm øverste bjelke og en hjørnekloss på hver side. I 1:60 spenner den akkurat over de tre feltene nordover, med bena på refugen og øya.
+
+* Hele utsnittet blir 2500 × 2333 mm. Det er meningen at du skal kutte det til selv i Fusion.
+* `bakke_hel_portal_origo.step` og `bakke_skisse_portal_origo.dxf` har origo midt i portalen. Bjelken ligger langs X, og +Y peker i kjøreretningen nordover. Origo ligger i vegbanen, 3,5 mm over undersiden av plata.
+* Portalbena får kvadratiske hull på 14,4 mm med 215 mm mellom sentrene. Det er regnet med 15 mm hjørneklosser og 14 mm ben, begge anslått fra bildet. Laget heter PORTAL_L4.
+* Mast- og sensorhullene har de samme mm-målene som før, siden delene dine ikke blir større.
+
+```
+python3 lag_bakke.py --skala 60 --portal-l4 200 --portal-kloss 15 --portal-ben 14 --bare-fusion --ut 1-60
+```
+
 ## Printing
 
 * **Fliser:** legg dem flatt med fortauet opp. Det trengs ingen support. 0,2 mm lagtykkelse og 15 % infill holder fint.
